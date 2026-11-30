@@ -2,18 +2,27 @@
 
 ## Update GitHub Pages
 
-If the previous Counter redesign is already deployed, extract the ZIP and replace these seven files in one commit. Keep the two Printing Studio pages in the existing `printing/` folder.
+Extract the ZIP. If your site already uses the previous HyperMotion update, replace these files together in one commit. Keep their directory paths:
 
 - `index.html`
 - `login.html`
 - `counter.css`
 - `counter.js`
+- `page-motion.js`
 - `rdc-motion.js`
+- `assets/launch-ribbon.webp`
 - `printing/aadhaar-print.html`
 - `printing/pvc.html`
+- `printing/studio.js`
 
-If the repository uses an older version, upload the complete website contents and keep the repository’s existing CNAME and favicon files.
+For an older website release, upload the ZIP contents and keep your repository’s CNAME and favicon files.
 
-After deployment, check Sign in and Sign up, the Overview and Services pages, the service finder and application form, My Requests, the profile dialog, Admin sections and Printing Studio. The website follows the device’s Reduced Motion preference.
+## Check after deployment
 
-Admin access and request data come from the existing Firebase project. Printing Studio keeps its existing authorization and local processing.
+- Switch Customer/Admin and open Sign up, then return to Sign in.
+- Open and close Quick Find, Profile and an application form.
+- Switch Overview / My Requests, then scroll down and back up through services and schemes.
+- Switch Admin tabs quickly and open a Studio tool, then return to All tools.
+- Try again with Reduce Motion enabled on your device.
+
+Exit motion for native dialogs and cross-page motion depend on browser support. The device’s Reduced Motion setting disables the added animations. The site uses its existing Firebase configuration and Printing Studio processes files locally.

@@ -1,0 +1,37 @@
+.rdc-atmosphere {display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .has-page-depth [data-depth-side] {
+    transform-origin:50% 50%;
+    translate:0 var(--lift,0px);
+    rotate:1 0.28 0 var(--pitch,0deg);
+    scale:var(--recede,1);
+  }
+  .has-page-depth [data-depth-side="left"] {rotate:1 -0.28 0 var(--pitch,0deg)}
+  .has-page-depth [data-depth-side]:focus-within {translate:none;rotate:none;scale:none}
+  .has-page-depth .rdc-atmosphere {
+    display:block;position:fixed;inset:0;pointer-events:none;overflow:hidden;
+    z-index:8;--travel:0;--hue:279deg;--orbit:-45deg;
+  }
+  .rdc-atmosphere i {
+    position:absolute;top:10%;left:-16vw;width:21vw;height:75vh;
+    border-radius:50%;border:1px solid hsl(var(--hue) 72% 76% / .45);
+    box-shadow:inset -12px 0 32px hsl(var(--hue) 75% 64% / .19);
+    transform:translateY(calc(var(--travel) * -17vh)) rotate(var(--orbit));
+  }
+  .rdc-atmosphere i:nth-child(2) {
+    left:auto;right:-17vw;top:47%;
+    transform:translateY(calc(var(--travel) * -27vh)) rotate(calc(-1 * var(--orbit)));
+  }
+  .rdc-atmosphere b {
+    display:block;height:3px;width:100%;transform-origin:left;
+    transform:scaleX(var(--travel));background:linear-gradient(90deg,#9962d2,#edb1db,#f6cb9b);
+  }
+  .has-page-depth:has(dialog[open], #modal.on) .rdc-atmosphere {visibility:hidden}
+  .has-page-depth [data-depth-side]:is(#catalog,#work,.workspace .panel):has(canvas) {
+    rotate:none;translate:none;scale:none;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .rdc-atmosphere i {mask-image:linear-gradient(90deg,#000,#0009)}
+  .has-page-depth :is(#services,#schemes,#contact,.hero,.desk-grid,.login-layout) {perspective:1500px}
+}
