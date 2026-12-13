@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+// Let the browser own every navigation, including history, downloads and modified clicks.
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function read(key) { try { return sessionStorage.getItem(key); } catch { return null; } }
+  function write(key, value) { try { sessionStorage.setItem(key, value); } catch {} }
+  const first = !read("rdc:visited");
+  write("rdc:visited", "1");
+  root.dataset.visit = first ? "first" : "repeat";
+  const backwards = url => /\/(login|aadhaar-print)\.html$/.test(new URL(url, location.href).pathname);
+  addEventListener("pageswap", event => {
+    if (!event.viewTransition || !event.activation?.entry?.url) return;
+    const reverse = backwards(event.activation.entry.url);
+    root.dataset.direction = reverse ? "back" : "next";
+  });
+  addEventListener("pagereveal", event => {
+    if (!event.viewTransition) return;
+    root.dataset.direction = backwards(location.href) ? "back" : "next";
+  });
+  addEventListener("pageshow", event => {
+    if (event.persisted) {
+      delete root.dataset.direction;
+      root.classList.remove("rdc-logout", "rdc-enter", "rdc-flight");
+      root.dataset.visit = "repeat";
+    }
+  });
+  let entered = false;
+  function enter() {
+    if (entered) return;
+    entered = true;
+    root.classList.add("go");
+    const fresh = document.body.classList.contains("rdc-dashboard") && read("rdc:sign-in") === "1";
+    if (fresh) write("rdc:sign-in", "");
+    if (reduced.matches || !document.body.animate) return;
+    root.classList.add("rdc-enter");
+    const title = document.body.dataset.workspace === "admin"
+      ? document.querySelector(".desk-hero h2") : document.querySelector(".hero h1");
+    if (!fresh || !title) return;
+    root.classList.add("rdc-flight");
+    const label = document.createElement("span");
+    const text = "Every online service, at one trusted counter";
+    const admin = document.body.dataset.workspace === "admin";
+    const original = title.textContent;
+    if (admin) title.after(label); else title.replaceChildren(label);
+    label.setAttribute("aria-label", text);
+    const skip = document.createElement("button");
+    skip.className = "rdc-skip";
+    skip.textContent = "Skip animation";
+    document.body.append(skip);
+    const started = performance.now();
+    let frame;
+    function finish() {
+      cancelAnimationFrame(frame);
+      root.classList.remove("rdc-flight");
+      skip.remove();
+      if (admin) label.remove(); else title.textContent = original;
+      reduced.removeEventListener("change", finish);
+    }
+    function tick(now) {
+      label.textContent = text.slice(0, Math.ceil(text.length * Math.max(0, now - started - 180) / 650));
+      if (now - started >= 1100) finish(); else frame = requestAnimationFrame(tick);
+    }
+    reduced.addEventListener("change", finish);
+    skip.onclick = finish;
+    frame = requestAnimationFrame(tick);
+  }
+  addEventListener("rdc:dashboard-ready", enter);
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!document.body.classList.contains("rdc-dashboard")) enter();
+  });
+})();
+
+</script><script>
+// Older embedded Chromium versions support append() but lack replaceChildren().
+if (!Element.prototype.replaceChildren) {
+  Object.defineProperty(Element.prototype, "replaceChildren", {
+    configurable: true, writable: true,
+    value: function (...children) {
+      this.textContent = "";
+      this.append(...children);
+    }
+  });
+}
+
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0e13">
+<title>RAJIB DIGITAL CENTRE</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="description" content="Rajib Digital Centre, Amberia, Hingalganj (North 24 Parganas): online form fill-up, Aadhaar, PAN, voter card, recharge, bill payment, printing and government scheme applications.">
+<meta name="keywords" content="Rajib Digital Centre, cyber cafe Hingalganj, online form fill up, Aadhaar, PAN card, Annapurna Yojana, mobile recharge, Amberia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Rajib Digital Centre","description":"Your Online Service Partner","telephone":"+919564185647","email":"info@rajibdigital.cyou","address":{"@type":"PostalAddress","streetAddress":"13 No. Sandelerbil Uttar Colony, Post Amberia","addressLocality":"Hingalganj","addressRegion":"West Bengal","postalCode":"743435","addressCountry":"IN"}}
+</script>
+<style>
+:root{--bg:#0f0e13;--ink:#f4f2f8;--mut:rgba(236,233,244,.7);--g:rgba(255,255,255,.055);--gb:rgba(255,255,255,.14);--v:#8f73f5;--cy:#c9b8ff;--warm:#ffb86b;--warm2:#ffe0b8;--gr:#5fe3a1;--ease:cubic-bezier(.22,1,.36,1);--blur:blur(14px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
+body:before{width:70vmax;height:70vmax;left:-24vmax;top:-32vmax;background:radial-gradient(circle,rgba(143,115,245,.5),transparent 62%);opacity:.6;animation:bloom 1.8s ease-out both,drift 24s ease-in-out 1.8s infinite alternate}
+body:after{width:60vmax;height:60vmax;right:-22vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(255,184,107,.36),transparent 60%);opacity:.45;animation:bloom 2.2s ease-out both,drift 28s ease-in-out 2.2s infinite alternate-reverse}
+@keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+h1,h2,h3,.brand,.btn{font-family:'Bricolage Grotesque','Manrope',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+::selection{background:var(--warm2);color:#1a1022}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--v),#fff,var(--warm));box-shadow:0 0 14px rgba(255,224,184,.8);z-index:50}
+#cg{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,184,.09),transparent 62%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s,transform .18s ease-out;will-change:transform}
+header{position:sticky;top:12px;z-index:20;margin:12px auto 0;max-width:1120px;width:calc(100% - 24px);border-radius:20px;background:rgba(30,28,38,.55);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 40px rgba(0,0,0,.4);transition:background .3s;animation:hin 1s var(--ease) .1s both}
+header.sc{background:rgba(18,17,24,.85)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px}
+.brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:11px;letter-spacing:.01em}
+.brand small{display:block;font:500 .68rem 'Manrope';color:var(--mut);letter-spacing:0}
+.logo{width:48px;height:48px;padding:3px;background:#fff;border-radius:15px;box-shadow:0 6px 22px rgba(143,115,245,.45);animation:bob 4s ease-in-out infinite}
+.logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:11px}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+nav a{margin-left:4px;font-weight:600;font-size:.93rem;color:var(--mut);padding:8px 14px;border-radius:12px;transition:color .25s,background .25s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-weight:700;font-size:.95rem;padding:14px 26px;border-radius:16px;position:relative;overflow:hidden;color:#fff;translate:var(--bx,0) var(--by,0);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover:after{transform:translateX(120%)}
+.btn-p{background:linear-gradient(135deg,#7b5cf0,#a78bfa);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(123,92,240,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-p:hover{box-shadow:0 16px 44px rgba(123,92,240,.65)}
+.btn-s{background:linear-gradient(135deg,var(--warm2),var(--warm));color:#2a1704;box-shadow:0 10px 30px rgba(255,184,107,.32),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-s:hover{box-shadow:0 16px 44px rgba(255,184,107,.55)}
+.btn-o{background:var(--g);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-o:hover{background:rgba(255,255,255,.13)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.hero{position:relative;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.5),rgba(255,255,255,.05) 40%,rgba(143,115,245,.16) 70%);border:1px solid rgba(255,255,255,.2);box-shadow:inset -10px -14px 30px rgba(143,115,245,.25),0 20px 50px rgba(0,0,0,.4);translate:calc(var(--px,0)*var(--d)*1px) calc(var(--py,0)*var(--d)*1px);animation:fl 9s ease-in-out infinite}
+.g1{width:120px;height:120px;right:6%;top:12%;--d:-30}
+.g2{width:70px;height:70px;left:46%;bottom:10%;--d:22;animation-delay:-3s}
+.g3{width:190px;height:190px;left:-60px;bottom:-40px;--d:18;animation-delay:-6s;opacity:.6}
+@keyframes fl{50%{transform:translateY(-22px) rotate(8deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-top:76px;padding-bottom:96px}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.3rem);font-weight:800;letter-spacing:-.025em;background:linear-gradient(100deg,#fff 15%,#d6d3e2 40%,var(--warm2) 62%,#fff 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .25s var(--ease) both}
+.hero p{margin:20px 0 32px;font-size:1.08rem;max-width:520px;color:rgba(244,242,248,.82)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel,.box,.cbox,.dlg{--mx:50%;--my:0%}
+.panel{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--gb);border-radius:28px;padding:26px 28px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+.panel:before,.box:before,.cbox:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,224,184,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.panel:hover:before,.box:hover:before,.cbox:hover:before{opacity:1}
+.panel:after{content:"";position:absolute;top:-50%;left:0;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%) rotate(18deg);animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,55%{transform:translateX(-100%) rotate(18deg)}100%{transform:translateX(450%) rotate(18deg)}}
+.panel h3{font-size:1rem;margin-bottom:12px;position:relative}
+.panel li{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-weight:600;position:relative;transition:transform .3s var(--ease)}
+.panel li:hover{transform:translateX(8px)}
+.panel li:first-of-type{border-top:0}
+.dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--gr);box-shadow:0 0 0 4px rgba(95,227,161,.22),0 0 12px var(--gr);animation:pulse 2s infinite}
+.panel li:nth-child(2) .dot{animation-delay:.3s}.panel li:nth-child(3) .dot{animation-delay:.6s}.panel li:nth-child(4) .dot{animation-delay:.9s}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(95,227,161,0),0 0 12px var(--gr)}}
+.hero .wrap>div:first-child>*{animation:rise .9s var(--ease) both}
+.hero p{animation-delay:.2s!important}.hero .cta{animation-delay:.35s!important}
+.hero .panel{animation:rise 1s .3s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+section{padding:80px 0;position:relative;content-visibility:auto;contain-intrinsic-size:auto 640px}
+.head{max-width:620px;margin-bottom:38px}
+.head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;position:relative;padding-bottom:16px}
+.head h2:after{content:"";position:absolute;left:0;bottom:0;width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--v),#fff,var(--warm));box-shadow:0 0 14px rgba(255,224,184,.5);transition:width .9s var(--ease) .2s}
+.head p{color:var(--mut);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px;perspective:1000px}
+.box,.cbox{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),rgba(24,22,32,.55);border:1px solid var(--gb);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 40px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.box{padding:24px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s var(--ease),box-shadow .4s,border-color .3s}
+.box:hover{--ty:-8px;border-color:rgba(255,224,184,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 28px 60px rgba(0,0,0,.55),0 0 40px rgba(143,115,245,.2)}
+.box:active{--ty:-2px}
+.box:after{content:"";position:absolute;top:-50%;left:0;width:50%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-150%) rotate(20deg);transition:transform .9s var(--ease);pointer-events:none}
+.box:hover:after{transform:translateX(300%) rotate(20deg)}
+.ico{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,rgba(143,115,245,.35),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.7rem;margin-bottom:8px;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(0,0,0,.3);transition:transform .5s var(--ease)}
+.box:hover .ico{transform:translateZ(30px) scale(1.14) rotate(-7deg)}
+.box h3{font-size:1.02rem;position:relative}
+.box span{color:var(--mut);font-size:.92rem;position:relative}
+.box b{margin-top:auto;padding-top:12px;font-size:.9rem;position:relative;display:inline-flex;gap:6px;align-items:center;color:var(--warm2)}
+.box b:after{content:"\2192";transition:transform .3s var(--ease)}
+.box:hover b:after{transform:translateX(7px)}
+.schemes{background:rgba(255,255,255,.025);border-block:1px solid rgba(255,255,255,.08)}
+.scheme{border-left:4px solid var(--warm)}
+.scheme ul{margin:8px 0 6px 18px;color:var(--mut);font-size:.92rem;position:relative}
+.contact .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cbox{padding:30px;transition:transform .4s var(--ease),box-shadow .4s}
+.cbox:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 28px 60px rgba(0,0,0,.5)}
+.cbox h3{margin-bottom:10px;font-size:1.15rem;position:relative}
+.cbox p{margin:6px 0;color:var(--mut);position:relative}
+.cbox a.l{color:#fff;font-weight:700;background:linear-gradient(var(--warm),var(--warm)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.cbox a.l:hover{background-size:100% 2px}
+footer{background:rgba(10,9,14,.6);color:var(--mut);text-align:center;padding:30px 20px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1);position:relative}
+footer:before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--v),var(--warm2),transparent)}
+.flogo{display:inline-block;vertical-align:middle;width:30px;height:30px;margin-right:10px;padding:2px;background:#fff;border-radius:9px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:15;background:linear-gradient(135deg,#4cf59a,#12b886);color:#fff;border:1px solid rgba(255,255,255,.5);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.wa:before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #4cf59a;animation:ring 2.6s ease-out infinite}
+.wa:hover{transform:scale(1.12) rotate(-8deg)}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(8,7,12,.65);backdrop-filter:blur(10px);display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.dlg{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(24,22,32,.9);border:1px solid rgba(255,255,255,.2);border-radius:28px;width:100%;max-width:450px;max-height:92vh;overflow:auto;padding:30px;backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 100px rgba(0,0,0,.65);animation:pop .55s var(--ease)}
+@keyframes pop{from{transform:translateY(40px) scale(.92);opacity:0;filter:blur(8px)}}
+.dlg h3{font-size:1.3rem}
+.dlg .sub{color:var(--mut);font-size:.92rem;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:rgba(244,242,248,.9)}
+label small{font-weight:500;opacity:.7}
+input,select,textarea{width:100%;font:inherit;color:#fff;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.06);transition:border-color .25s,box-shadow .25s,background .25s}
+input::placeholder{color:rgba(255,255,255,.42)}
+select option{background:#1b1a22;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--cy);outline:0;background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(143,115,245,.22),0 0 24px rgba(255,184,107,.14)}
+input[type=file]{padding:10px;font-size:.88rem}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:10px;background:rgba(143,115,245,.45);color:#fff;font:600 .85rem 'Manrope',sans-serif;cursor:pointer}
+.row{display:flex;gap:10px;margin-top:22px}.row .btn{flex:1;justify-content:center}
+.note{margin-top:14px;font-size:.8rem;color:var(--mut)}
+.ferr{color:#ffb3bc;font-size:.82rem;margin-top:5px}
+#dlg input.bad,#dlg select.bad,#dlg textarea.bad{border-color:#ff6b7a;box-shadow:0 0 0 3px rgba(255,107,122,.25)}
+.thanks{text-align:center}
+.thanks .tick{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#6dffbd,#12b886);color:#053;font-size:2.3rem;display:grid;place-items:center;margin:0 auto 14px;animation:tick .7s var(--ease);box-shadow:0 0 40px rgba(95,227,161,.6),inset 0 1px 0 #fff}
+@keyframes tick{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.15)}}
+.dtw{width:100px;height:100px;margin:0 auto 12px;border-radius:50%;animation:dring 1.6s 1.1s ease-out 2}
+.dt{width:100px;height:100px;display:block;filter:drop-shadow(0 0 14px rgba(95,227,161,.7))}
+.dc{fill:rgba(95,227,161,.15);stroke:var(--gr);stroke-width:2.5;stroke-dasharray:152;stroke-dashoffset:152;animation:dr .7s .1s ease forwards}
+.dk{fill:none;stroke:var(--gr);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;animation:dr .5s .7s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes dring{0%{box-shadow:0 0 0 0 rgba(95,227,161,.5)}100%{box-shadow:0 0 0 30px rgba(95,227,161,0)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:60px}.contact .cols{grid-template-columns:1fr}nav a.h{display:none}section{padding:56px 0}.brand{font-size:.88rem}.g1{width:80px;height:80px}}
+html.lite body:before,html.lite body:after,html.lite .logo,html.lite .panel:after{animation:none}
+html.lite .gl,html.lite #cg{display:none}
+html.lite .box{transform:none}
+html.lite header,html.lite .panel,html.lite .modal,html.lite .dlg{backdrop-filter:none;-webkit-backdrop-filter:none}
+html.lite header{background:rgba(18,17,24,.92)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:before,body:after,.logo,.panel:after,.gl,.wa:before,.dot{animation:none}.box{transform:none}}
+
+/* ===== smooth entry (runs on the page itself, every device) ===== */
+html:not(.go) header,html:not(.go) .hero .wrap>div>*,html:not(.go) .hero .panel{opacity:0;animation:none!important}
+@keyframes hin{from{opacity:0;transform:translateY(-22px) scale(.98);filter:blur(6px)}}
+@keyframes bloom{from{opacity:0}}
+.wl{font:700 clamp(.85rem,1.7vw,1.05rem) 'Bricolage Grotesque',sans-serif;letter-spacing:.2em;color:var(--warm2);margin-bottom:16px}
+.wl .w{display:inline-block;white-space:nowrap}
+.wl .w span{display:inline-block}
+.wl.anim .w span{opacity:0;transform:translateY(8px);filter:blur(5px)}
+html.go .wl.anim .w span{animation:lt .6s var(--ease) forwards;animation-delay:calc(var(--i)*28ms + .35s)}
+@keyframes lt{to{opacity:1;transform:none;filter:none}}
+.cur{display:inline-block;width:3px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--warm2);box-shadow:0 0 10px var(--warm),0 0 22px var(--warm);animation:blink 1s steps(1) infinite}
+.cur.off{animation:none;opacity:0;transition:opacity .6s}
+@keyframes blink{50%{opacity:0}}
+#snd{position:fixed;left:14px;bottom:14px;z-index:40;padding:8px 14px;font-size:.78rem;border-radius:12px;background:rgba(30,28,38,.85)}
+
+.fee{display:inline-block;margin:6px 0 2px;padding:4px 12px;border-radius:99px;background:rgba(255,184,107,.14);border:1px solid rgba(255,184,107,.45);color:var(--warm2);font-weight:700;font-size:.85rem}
+.payamt{margin:14px 0 4px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--gb);display:flex;justify-content:space-between;align-items:center;text-align:left}.payamt b{font-size:1.5rem;color:var(--warm2)}
+.payopt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:10px;padding:16px;border-radius:18px;border:1px solid var(--gb);background:var(--g);color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.payopt:hover{transform:translateY(-2px);border-color:var(--cy);background:rgba(255,255,255,.1)}
+.payopt>span{font-size:1.8rem}.payopt small{display:block;color:var(--mut);font-size:.82rem;line-height:1.4;margin-top:2px}
+.qrbox{background:#fff;padding:12px;border-radius:16px;width:max-content;max-width:100%;margin:12px auto}
+.upiid{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:.95rem}.upiid code{background:rgba(255,255,255,.1);padding:4px 10px;border-radius:10px}
+.rcpt{width:100%;border-radius:12px;border:1px solid var(--gb);margin:6px 0 4px;background:#fff}
+.full{width:100%;justify-content:center;margin-top:10px}
+</style>
+
+<style>
+  html { visibility: hidden; }
+  [hidden] { display:none!important; }
+  .portal-actions { display:flex; align-items:center; gap:8px; }
+  #profileBtn { width:38px; height:38px; padding:0; display:grid; place-items:center; overflow:hidden; border-radius:50%; }
+  .portal-avatar { width:100%; height:100%; object-fit:cover; }
+  #adminPortal { padding:48px 14px; }
+  #adminPortal h1 { margin-bottom:18px; }
+  #studioPanel { padding:0; min-width:0 }
+  #studioPanel iframe { display:block; width:100%; height:max(780px,83vh); border:0; border-radius:16px }
+  @media(min-width:960px){
+    #adminPortal:not([hidden]) { display:grid; grid-template-columns:180px minmax(0,1fr); gap:18px }
+    #adminPortal>h1 { grid-column:1/-1 }
+  }
+  .admin-tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .admin-tabs [aria-pressed="true"] { background:#493573; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:12px; }
+  .metric,.request { padding:16px; background:#1e192b; border:1px solid #463959; border-radius:14px; }
+  .metric strong { display:block; font-size:1.7rem; color:#dbcfff; }
+  #serviceCounts,#requestList { display:grid; gap:10px; margin-top:16px; }
+  .request p { margin:5px 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .request label { display:block; margin-top:8px; }
+  #myRequests { padding:38px 20px 64px; }
+  .customer-tabs { display:flex; gap:8px; flex-wrap:wrap; padding-top:18px; }
+  .customer-tabs [aria-current="page"] { background:#493573; }
+  .processing { margin-top:14px; border-top:1px solid #463959; padding-top:12px; }
+  .processing summary { cursor:pointer; color:#e4d5ff; font-weight:700; }
+  .processing button { margin:5px 6px 5px 0; }
+  #adminPortals { padding:12px 0 30px }
+  .gov-grid,.report-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:14px; margin:16px 0 22px }
+  .gov-link,.report-card { background:linear-gradient(140deg,#30233e,#1c1725); border:1px solid #544361; border-radius:18px; padding:20px; color:#fff }
+  .gov-link { display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:12px; text-decoration:none }
+  .gov-link:hover,.gov-link:focus-visible { border-color:#c9a4fa; background:#392a49 }
+  .gov-link small,.report-card p { display:block; color:#cdbfd8; margin-top:5px; font-size:.85rem }
+  .gov-logo { position:relative; width:48px; height:48px; display:grid; place-items:center; color:#563a72; background:#faf3ff; border-radius:12px; font-weight:800 }
+  .gov-logo img { position:absolute; inset:6px; width:36px; height:36px; object-fit:contain; background:#faf3ff }
+  .progress-card { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+  #weeklyTrend { display:flex; list-style:none; justify-content:space-between; gap:5px; padding:0; margin:16px 0 0 }
+  #weeklyTrend li { flex:1; display:grid; height:110px; grid-template-rows:18px 1fr 18px; justify-items:center; font-size:.75rem; color:#e8dbfa }
+  .day-bar { align-self:end; width:min(22px,80%); border-radius:5px 5px 0 0; background:linear-gradient(#e2bdff,#966cdb) }
+  .chart-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:22px; }
+  .bar-chart { list-style:none; margin-top:12px; }
+  .bar-chart li { display:grid; grid-template-columns:1fr auto; gap:5px 12px; padding:6px 0; }
+  .bar-chart meter { width:100%; height:12px; grid-column:1/-1; appearance:none; }
+  .bar-chart meter::-webkit-meter-bar { background:#362945; border:0; border-radius:8px; }
+  .bar-chart meter::-webkit-meter-optimum-value { background:#b799ff; border-radius:8px; }
+  .bar-chart meter::-moz-meter-bar { background:#b799ff; border-radius:8px; }
+  #customerRequestList { display:grid; gap:12px; }
+  .tracking-heading { display:flex; align-items:flex-start; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; }
+  .tracking-meta { color:#c7bed9; font-size:.85rem; }
+  .tracking-badge { border-radius:999px; padding:4px 10px; background:#39295c; color:#e8dcff; font-size:.8rem; font-weight:700; }
+  .tracking-badge[data-status="Approved"],.tracking-badge[data-status="Completed"] { background:#204b40; color:#b9f8dc; }
+  .tracking-badge[data-status="Rejected"] { background:#502633; color:#ffd3dd; }
+  .tracking-badge[data-status="In progress"] { background:#4d3a22; color:#ffe1aa; }
+  #profileDialog { width:min(460px,92vw); max-height:90dvh; overflow:auto; margin:auto; padding:22px; background:#201929; color:white; border:1px solid #70549b; border-radius:18px; }
+  #profileDialog::backdrop { background:#080410bb; }
+  #profileForm { display:grid; gap:8px; margin-top:12px; }
+  #profileForm input { max-width:100%; padding:10px; border:1px solid #70549b; border-radius:8px; background:#110e19; color:white; }
+  #profilePreview { width:72px; height:72px; border-radius:50%; object-fit:cover; }
+  .request-error { margin-top:10px; color:#ffb3bc; }
+  @media (max-width:540px) { #logoutBtn { margin-left:0!important; } .portal-actions { gap:5px; flex-direction:row; align-items:center; } }
+  #accountRole { padding:5px 7px; color:#e1d7ff; font-size:.76rem; font-weight:800; white-space:nowrap; }
+  @media (max-width:540px) {
+    header nav { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+    #accountRole { font-size:.68rem; }
+  }
+</style>
+<script type="module">
+// Animated Number behavior adapted from Skiper UI (https://skiper-ui.com/v1/skiper37).
+// This implementation uses native JavaScript and SVG for the static site.
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function createProgressRing(root) {
+  const arc = root.querySelector(".progress-arc");
+  const number = root.querySelector(".progress-number");
+  let frame = 0;
+  let current = 0;
+  let target = null;
+  let shown = false;
+
+  function paint(value) {
+    current = value;
+    arc.style.strokeDashoffset = String(100 - value);
+    number.textContent = target === null ? "–" : Math.round(value) + "%";
+  }
+
+  function render(replay = false) {
+    cancelAnimationFrame(frame);
+    if (target === null || reducedMotion.matches || root.getClientRects().length === 0) {
+      paint(target ?? 0);
+      return;
+    }
+    shown = true;
+    const start = replay ? 0 : current;
+    const end = target;
+    paint(start);
+    if (start === end) return;
+    const started = performance.now();
+    function tick(now) {
+      const elapsed = Math.min((now - started) / 680, 1);
+      paint(start + (end - start) * (1 - (1 - elapsed) ** 3));
+      if (elapsed < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  reducedMotion.addEventListener("change", () => render());
+  return {
+    update(value, label) {
+      const changed = target !== value;
+      target = value;
+      root.setAttribute("aria-label", label);
+      root.classList.toggle("full-progress", value === 100);
+      if (changed || value === null) { shown = false; render(true); }
+    },
+    replay() { if (!shown) render(true); }
+  };
+}
+
+function enableCardHighlights(cards) {
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  for (const card of cards) {
+    card.addEventListener("pointermove", event => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType !== "mouse") return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--highlight-x", event.clientX - bounds.left + "px");
+      card.style.setProperty("--highlight-y", event.clientY - bounds.top + "px");
+    }, { passive: true });
+  }
+}
+
+const settle = "cubic-bezier(.23, 1, .32, 1)";
+
+function staggerIn(elements) {
+  if (reducedMotion.matches || !Element.prototype.animate) return;
+  Array.from(elements).slice(0, 6).forEach((element, index) => {
+    if (element.hidden) return;
+    element.animate([
+      { opacity: .72, translate: "0 9px" },
+      { opacity: 1, translate: "none" }
+    ], { duration: 240, delay: 18 * index, easing: settle, fill: "backwards" });
+  });
+}
+
+function preparePanelTransition() {
+  let stop = () => {};
+  reducedMotion.addEventListener("change", () => stop());
+
+  function swap(previous, next, direction, entry, exit) {
+    stop();
+    const animate = !reducedMotion.matches && Element.prototype.animate;
+    next.hidden = false;
+    if (!animate) {
+      previous.hidden = true;
+      return;
+    }
+    const entrance = {
+      adminOverview: "translateY(11px)",
+      adminRequests: "translateX(" + direction * 14 + "px)",
+      adminAnalytics: "translateY(7px) scale(.98)",
+      adminPortals: "translate(" + direction * 9 + "px, 6px)",
+      studioPanel: "scale(.99)"
+    };
+    const first = { opacity: .50, transform: entry ?? entrance[next.id] ?? "translateY(8px)" };
+    const last = { opacity: 1, transform: "none" };
+    const incoming = next.animate([first, last], {
+      duration: 230, easing: settle
+    });
+
+    // Release the printing frame immediately when leaving its panel.
+    if (previous.id === "studioPanel") {
+      previous.hidden = true;
+      stop = () => incoming.cancel();
+      return;
+    }
+
+    previous.inert = true;
+    previous.classList.add("admin-panel-exit");
+    const outgoing = previous.animate([
+      { opacity: 1, transform: "none" },
+      { opacity: 0, transform: exit ?? "translateX(" + -direction * 8 + "px)" }
+    ], { duration: 140, easing: "ease-out" });
+
+    function hidePrevious() {
+      clearTimeout(cleanupTimer);
+      outgoing.onfinish = null;
+      previous.hidden = true;
+      previous.inert = false;
+      previous.classList.remove("admin-panel-exit");
+      outgoing.cancel();
+    }
+
+    // A background browser can defer animation events while still running timers.
+    const cleanupTimer = setTimeout(finishExit, 240);
+    function finishExit() {
+      hidePrevious();
+      stop = () => incoming.cancel();
+    }
+    outgoing.onfinish = finishExit;
+    stop = () => {
+      hidePrevious();
+      incoming.cancel();
+    };
+  }
+
+  return { swap, reset: () => stop() };
+}
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, onIdTokenChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  import { Bytes, collection, doc, getDoc, getDocs, getFirestore, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA7Fn3sXqXxLH37LFr47XEOdcbWNE5LiMw",
+    authDomain: "rajib-digital-centre.firebaseapp.com",
+    projectId: "rajib-digital-centre",
+    storageBucket: "rajib-digital-centre.firebasestorage.app",
+    messagingSenderId: "400866818079",
+    appId: "1:400866818079:web:d3686ec90fdcdc780b7d2a",
+    measurementId: "G-7E2DXWT8M2"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const db = getFirestore(app);
+  const byId = id => document.getElementById(id);
+  const requests = collection(db, "rdcRequests");
+  const statuses = ["New", "Approved", "In progress", "Completed", "Rejected"];
+  const metricId = status => "metric" + status.replace(" ", "");
+  let authChange = 0;
+  let unsubscribeRequests;
+  let profilePhoto = "";
+
+  const attachmentTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+  // Commit the request and its processing data together, including after a retry.
+  window.createServiceRequest = () => {
+    const request = doc(requests);
+    let write;
+    return (data, processing, files = []) => {
+      const user = auth.currentUser;
+      if (!user) return Promise.reject(new Error("Sign in to submit your request."));
+      write = write || (async () => {
+        if (new TextEncoder().encode(processing).length > 12000) {
+          throw new Error("The application details are too long. Shorten your notes and try again.");
+        }
+        const batch = writeBatch(db);
+        batch.set(request, {
+          ...data, uid: user.uid, status: "New", createdAt: serverTimestamp()
+        });
+        batch.set(doc(request, "processing", "fields"), { text: processing });
+        for (const [index, file] of files.entries()) {
+          if (!attachmentTypes.includes(file.type) || file.size === 0 || file.size > 600 * 1024) {
+            throw new Error("Choose a JPG, PNG, WebP or PDF file up to 600 KB after compression.");
+          }
+          const data = Bytes.fromUint8Array(new Uint8Array(await file.arrayBuffer()));
+          batch.set(doc(request, "attachments", String(index)), {
+            name: file.name.slice(0, 120), type: file.type, data
+          });
+        }
+        if (auth.currentUser !== user) throw new Error("Your session changed. Please sign in again.");
+        await batch.commit();
+      })().catch(error => { write = undefined; throw error; });
+      return write;
+    };
+  };
+
+  function processingPanel(id) {
+    const panel = document.createElement("details");
+    panel.className = "processing";
+    const summary = document.createElement("summary");
+    summary.textContent = "Application details and files";
+    const content = document.createElement("div");
+    panel.append(summary, content);
+    panel.addEventListener("toggle", async () => {
+      if (!panel.open || content.dataset.state) return;
+      const change = authChange;
+      content.dataset.state = "loading";
+      content.textContent = "Loading application…";
+      const request = doc(requests, id);
+      try {
+        const [fields, files] = await Promise.all([
+          getDoc(doc(request, "processing", "fields")),
+          getDocs(collection(request, "attachments"))
+        ]);
+        if (change !== authChange || !panel.isConnected) return;
+        const text = document.createElement("p");
+        text.textContent = fields.data()?.text || "No extra details were saved for this request.";
+        const buttons = files.docs.map(file => {
+          const { name, type, data } = file.data();
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "btn btn-o";
+          button.textContent = "Download " + name;
+          button.addEventListener("click", () => {
+            const url = URL.createObjectURL(new Blob([data.toUint8Array()], { type }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          });
+          return button;
+        });
+        content.replaceChildren(text, ...buttons);
+        content.dataset.state = "ready";
+      } catch {
+        content.textContent = "Could not load application. Close and reopen to retry.";
+        delete content.dataset.state;
+      }
+    });
+    return panel;
+  }
+
+  function renderBars(id, counts) {
+    const rows = [...counts];
+    const max = Math.max(1, ...rows.map(([, count]) => count));
+    byId(id).replaceChildren(...rows.map(([label, count], index) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = label;
+      const value = document.createElement("strong");
+      value.textContent = count;
+      const bar = document.createElement("meter");
+      bar.min = 0;
+      bar.max = max;
+      bar.value = count;
+      bar.style.setProperty("--bar-order", Math.min(index, 7));
+      bar.setAttribute("aria-label", label + ": " + count);
+      li.append(name, value, bar);
+      return li;
+    }));
+  }
+
+  const rings = {
+    admin: createProgressRing(byId("completionRing")),
+    customer: createProgressRing(byId("customerCompletionRing")),
+    profile: createProgressRing(byId("profilePhotoRing"))
+  };
+
+  function renderRequestCompletion(items, ring, caption, emptyMessage) {
+    const completed = items.filter(item => item.status === "Completed").length;
+    const percent = items.length ? Math.round(100 * completed / items.length) : null;
+    ring.update(percent, percent === null ? emptyMessage : "Request completion rate " + percent + "%");
+    caption.textContent = items.length
+      ? completed + " of " + items.length + " requests completed"
+      : emptyMessage;
+  }
+
+  const reportStages = [
+    ["New", "New", "#9877cf"],
+    ["Approved", "Approved", "#7370c8"],
+    ["In progress", "In progress", "#bc823c"],
+    ["Completed", "Completed", "#388b70"],
+    ["Rejected", "Rejected", "#bb586f"]
+  ];
+
+  function renderBreakdown(items) {
+    const totals = new Map();
+    for (const item of items) totals.set(item.status, (totals.get(item.status) || 0) + 1);
+    const stages = [...reportStages];
+    const other = items.filter(item => !statuses.includes(item.status)).length;
+    if (other) stages.push(["Other", "Other", "#81738b"]);
+    const stack = byId("reportStack");
+    const legend = byId("reportLegend");
+    stack.replaceChildren();
+    legend.replaceChildren();
+    stack.hidden = !items.length;
+    legend.hidden = !items.length;
+    byId("reportEmpty").hidden = Boolean(items.length);
+    for (const [status, label, color] of stages) {
+      const count = status === "Other" ? other : (totals.get(status) || 0);
+      if (count) {
+        const bar = document.createElement("span");
+        bar.style.flexGrow = String(count);
+        bar.style.background = color;
+        stack.append(bar);
+      }
+      const entry = document.createElement("li");
+      entry.style.setProperty("--stage", color);
+      const amount = document.createElement("strong");
+      amount.textContent = count;
+      entry.append(label, amount);
+      legend.append(entry);
+    }
+  }
+
+  function renderProgress(items, today = new Date()) {
+    renderBreakdown(items);
+    renderRequestCompletion(items, rings.admin, byId("completionCaption"), "No requests in this period.");
+    const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit" });
+    const weekday = new Intl.DateTimeFormat("en-IN", { timeZone:"Asia/Kolkata", weekday:"short" });
+    const days = Array.from({ length:7 }, (_, index) => new Date(today.getTime() - (6-index)*86400000));
+    const counts = new Map(days.map(day => [dayKey.format(day), 0]));
+    for (const item of items) {
+      if (!item.createdAt) continue;
+      const key = dayKey.format(item.createdAt.toDate());
+      if (counts.has(key)) counts.set(key, counts.get(key) + 1);
+    }
+    const max = Math.max(1, ...counts.values());
+    byId("weeklyTrend").replaceChildren(...days.map((day, index) => {
+      const count = counts.get(dayKey.format(day));
+      const column = document.createElement("li");
+      const bar = document.createElement("span");
+      bar.className = "day-bar";
+      bar.style.setProperty("--day-order", index);
+      bar.style.height = (100 * count / max) + "%";
+      const label = document.createElement("span");
+      label.textContent = weekday.format(day);
+      column.append(String(count), bar, label);
+      column.title = dayKey.format(day) + " · " + count + " requests";
+      return column;
+    }));
+  }
+
+  function filterRequests() {
+    const search = byId("adminSearch").value.trim().toLowerCase();
+    for (const [list, filter] of [["requestList","adminStatus"],["customerRequestList","customerStatus"]]) {
+      const status = byId(filter).value;
+      for (const card of byId(list).children) {
+        card.hidden = Boolean((status && card.dataset.status !== status) || (list === "requestList" && search && !card.dataset.search.includes(search)));
+      }
+    }
+  }
+
+  function clearAdminRequests() {
+    adminItems = null;
+    byId("reportPeriod").textContent = "";
+    renderAdminOverview(null);
+    byId("weeklyTrend").replaceChildren();
+    byId("reportStack").replaceChildren();
+    byId("reportLegend").replaceChildren();
+    byId("reportEmpty").hidden = true;
+    rings.admin.update(null, "Completion rate unavailable");
+    byId("completionCaption").textContent = "Awaiting request data.";
+    byId("analyticsStatus").textContent = "";
+    byId("requestList").replaceChildren();
+    byId("serviceCounts").replaceChildren();
+    byId("statusCounts").replaceChildren();
+    for (const status of ["All", ...statuses]) byId(metricId(status)).textContent = "–";
+  }
+
+  function renderCustomerRequests(snapshot) {
+    // Filtering by UID needs only a single-field index. Sort the resulting history here.
+    const items = snapshot.docs.map(entry => ({ ...entry.data(), id: entry.id }))
+      .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+    byId("customerProgress").hidden = !items.length;
+    renderRequestCompletion(items, rings.customer, byId("customerCompletionCaption"), "You haven’t submitted any requests yet.");
+    byId("customerOpenCount").textContent = items.filter(item => ["New", "Approved", "In progress"].includes(item.status)).length;
+    byId("customerRejectedCount").textContent = items.filter(item => item.status === "Rejected").length;
+    const cards = items.map(item => {
+      const card = document.createElement("article");
+      card.className = "request";
+      card.dataset.status = item.status;
+      const heading = document.createElement("div");
+      heading.className = "tracking-heading";
+      const title = document.createElement("h3");
+      title.textContent = item.service;
+      const badge = document.createElement("span");
+      badge.className = "tracking-badge";
+      badge.dataset.status = item.status;
+      badge.textContent = item.status === "New" ? "Submitted" : item.status;
+      heading.append(title, badge);
+
+      const info = document.createElement("p");
+      info.className = "tracking-meta";
+      const date = item.createdAt?.toDate().toLocaleString("en-IN");
+      info.textContent = "Request ID: " + item.id + (date ? " · " + date : "");
+      const details = document.createElement("p");
+      details.textContent = item.details || "";
+      details.hidden = !item.details;
+      const tracker = document.createElement("p");
+      tracker.className = "rdc-steps";
+      const steps = ["New", "Approved", "In progress", "Completed"];
+      if (item.status !== "Rejected") steps.forEach((status, i) => {
+        const step = document.createElement("span");
+        step.textContent = status === "New" ? "Submitted" : status;
+        step.classList.toggle("done", i <= steps.indexOf(item.status));
+        if (status === item.status) step.setAttribute("aria-current", "step");
+        tracker.append(step);
+      });
+      card.append(heading, info, details, tracker);
+      return card;
+    });
+
+    byId("customerRequestList").replaceChildren(...cards);
+    byId("recentList").replaceChildren(...items.slice(0, 3).map(item => {
+      const entry = document.createElement("li");
+      entry.textContent = item.service + " · " + (item.status === "New" ? "Submitted" : item.status);
+      return entry;
+    }));
+    if (!items.length) byId("recentList").textContent = "No requests yet.";
+    filterRequests();
+    byId("customerRequestStatus").textContent = items.length ? "" : "You haven’t submitted any requests yet.";
+  }
+
+  function renderRequests(snapshot) {
+    const items = snapshot.docs.map(entry => ({ id: entry.id, ...entry.data() }));
+    adminItems = items;
+    renderAdminOverview(items);
+    updateAnalytics();
+    const cards = items.map(item => {
+
+      const card = document.createElement("article");
+      card.className = "request";
+      card.dataset.status = item.status;
+      card.dataset.search = [item.id, item.service, item.name].join(" ").toLowerCase();
+      const title = document.createElement("h3");
+      title.textContent = item.service;
+      const contact = document.createElement("p");
+      contact.textContent = [item.name, item.mobile, item.createdAt?.toDate().toLocaleString("en-IN")].filter(Boolean).join(" · ");
+      const detail = document.createElement("p");
+      detail.textContent = item.details;
+      detail.hidden = !item.details;
+      const label = document.createElement("label");
+      label.textContent = "Status ";
+      const select = document.createElement("select");
+      for (const status of statuses) select.add(new Option(status, status));
+      select.value = item.status;
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        try {
+          await updateDoc(doc(requests, item.id), { status: select.value });
+          byId("rdcToast").textContent = "Request status updated.";
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => byId("rdcToast").textContent = "", 2800);
+        } catch {
+          select.value = item.status;
+          byId("requestStatus").textContent = "Could not change request status.";
+        } finally { select.disabled = false; }
+      });
+      label.append(select);
+      const reference = document.createElement("p");
+      reference.className = "tracking-meta";
+      reference.textContent = "Request ID: " + item.id;
+      card.append(title, contact, detail, label, reference, processingPanel(item.id));
+      return card;
+    });
+    byId("requestList").replaceChildren(...cards);
+    byId("requestStatus").textContent = items.length ? "" : "No requests yet.";
+    filterRequests();
+  }
+
+  let rangeDays = 7;
+  function greeting() {
+    const hour = new Date(Date.now()+19800000).getUTCHours();
+    return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  }
+  function drawBlue(items) {
+    const open = (items || []).filter(row=>!["Completed","Rejected"].includes(row.status));
+    byId("openCount").textContent = items ? open.length : "–";
+    byId("todo").replaceChildren(...open.slice(0,4).map(row=>{
+      const li=document.createElement("li");
+      li.textContent=row.service+" · "+row.status;
+      return li;
+    }));
+    if (!open.length) byId("todo").textContent=items?"No pending requests":"";
+    byId("blueDate").textContent=new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",month:"long",day:"numeric"});
+    const days = Array.from({length:rangeDays},()=>[0,0]);
+    const today=Math.floor((Date.now()+19800000)/86400000);
+    for(const row of items || []) {
+      const i=rangeDays-1-today+Math.floor((row.createdAt?.toMillis()+19800000)/86400000);
+      if (!days[i]) continue;
+      days[i][0]++;
+      if (row.status==="Completed") days[i][1]++;
+    }
+    const max=Math.max(1,...days.map(pair=>pair[0]));
+    const chart=byId("trend");
+    chart.replaceChildren();
+    const svg=(tag,attributes)=>{
+      const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for(const [key,value] of Object.entries(attributes))el.setAttribute(key,value);
+      chart.append(el);
+      return el;
+    };
+    for(let i=0;i<5;i++){
+      const y=132-i*29;
+      svg("path",{d:"M32 "+y+"H395",stroke:"currentColor",opacity:".12"});
+      if(i===0||i===4)svg("text",{x:1,y:y+4,fill:"currentColor","font-size":12}).textContent=i?max:0;
+    }
+    for(const series of [0,1]){
+      let path="";
+      days.forEach((pair,i)=>{
+        const x=32+363*i/(rangeDays-1), y=132-116*pair[series]/max;
+        const middle=x-181.5/(rangeDays-1);
+        const previous=i?132-116*days[i-1][series]/max:y;
+        path+=i?" C"+middle+" "+previous+" "+middle+" "+y+" "+x+" "+y:"M32 "+y;
+      });
+      svg("path",{d:path,fill:"none",stroke:series?"#e9a457":"#428afa","stroke-width":3,pathLength:1,class:"trace"});
+    }
+    byId("axis").replaceChildren(...Array.from({length:4},(_,i)=>{
+      const label=document.createElement("span");
+      label.textContent=new Date((today-Math.round((rangeDays-1)*(3-i)/3))*86400000).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"});
+      return label;
+    }));
+    if(!items) chart.replaceChildren();
+    drawBoard(items);
+  }
+  function drawBoard(rows) {
+    const board=byId("workBoard");
+    board.replaceChildren();
+    if(board.hidden || !rows) return;
+    const search=byId("adminSearch").value.trim().toLowerCase();
+    for(const status of statuses){
+      if(byId("adminStatus").value && byId("adminStatus").value!==status) continue;
+      const group=document.createElement("section");
+      group.className="blueCard";
+      const heading=document.createElement("h3");
+      group.append(heading);
+      rows.forEach((row,index)=>{
+        if(row.status!==status||![row.id,row.service,row.name].join(" ").toLowerCase().includes(search))return;
+        const button=document.createElement("button");
+        button.textContent=[row.service,row.name].filter(Boolean).join(" · ");
+        button.onclick=()=>{
+          byId("listMode").click();
+          const card=byId("requestList").children[index];
+          card?.scrollIntoView({block:"center"});
+          card?.querySelector("select")?.focus({preventScroll:true});
+        };
+        group.append(button);
+      });
+      heading.textContent=status+" ("+(group.childElementCount-1)+")";
+      board.append(group);
+    }
+  }
+  for(const button of document.querySelectorAll("[data-days]")) button.onclick=()=>{
+    rangeDays=Number(button.dataset.days);
+    for(const option of document.querySelectorAll("[data-days]"))option.setAttribute("aria-pressed",String(option===button));
+    drawBlue(adminItems);
+  };
+  for(const id of ["boardMode","listMode"]) byId(id).onclick=()=>{
+    const board=id==="boardMode";
+    byId("requestList").hidden=board;
+    byId("workBoard").hidden=!board;
+    byId("boardMode").setAttribute("aria-pressed",String(board));
+    byId("listMode").setAttribute("aria-pressed",String(!board));
+    drawBoard(adminItems);
+  };
+  byId("adminStatus").addEventListener("change",()=>drawBoard(adminItems));
+  byId("adminSearch").addEventListener("input",()=>drawBoard(adminItems));
+  byId("mailForm").onsubmit=event=>{
+    event.preventDefault();
+    if(role!=="Admin")return;
+    location.href="mailto:"+encodeURIComponent(byId("mailTo").value)+"?subject="+encodeURIComponent(byId("mailSubject").value)+"&body="+encodeURIComponent(byId("mailBody").value);
+  };
+  const theme=byId("blueTheme");
+  try {document.body.classList.toggle("night",localStorage.getItem("rdc-blue")==="night")} catch {}
+  theme.onclick=()=>{
+    const change=()=>{
+      const night=document.body.classList.toggle("night");
+      try {localStorage.setItem("rdc-blue",night?"night":"day")} catch {}
+    };
+    if(!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches)return change();
+    const rect=theme.getBoundingClientRect();
+    const root=document.documentElement;
+    root.style.setProperty("--spot", (rect.x+rect.width/2)+"px "+(rect.y+rect.height/2)+"px");
+    root.classList.add("themeShift");
+    document.startViewTransition(change).finished.finally(()=>root.classList.remove("themeShift"));
+  };
+
+  function renderAdminOverview(items) {
+    drawBlue(items);
+    const now = new Date();
+    const timezone = { timeZone: "Asia/Kolkata" };
+    const month = new Intl.DateTimeFormat("en-IN", { ...timezone, month: "long", year: "numeric" });
+    const weekday = new Intl.DateTimeFormat("en-IN", { ...timezone, weekday: "short" });
+    const date = new Intl.DateTimeFormat("en-IN", { ...timezone, day: "numeric" });
+    const fullDate = new Intl.DateTimeFormat("en-IN", { ...timezone, dateStyle: "full" });
+    byId("deskMonth").textContent = month.format(now);
+    byId("deskDates").replaceChildren(...Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(now.getTime() + (index - 3) * 86400000);
+      const cell = document.createElement("li");
+      const number = document.createElement("strong");
+      number.textContent = date.format(day);
+      cell.setAttribute("aria-label", fullDate.format(day));
+      if (index === 3) cell.setAttribute("aria-current", "date");
+      cell.append(weekday.format(day), number);
+      return cell;
+    }));
+
+    const totals = new Map();
+    for (const item of items ?? []) totals.set(item.status, (totals.get(item.status) || 0) + 1);
+    for (const status of ["New", "In progress", "Completed"]) {
+      byId("desk" + metricId(status)).textContent = items ? totals.get(status) || 0 : "–";
+    }
+    byId("deskmetricAll").textContent = items?.length ?? "–";
+    byId("deskRecentStatus").textContent = !items ? "Loading requests…" : items.length ? "" : "No requests yet.";
+    byId("deskRecent").replaceChildren(...(items ?? []).slice(0, 5).map(item => {
+      const row = document.createElement("li");
+      const title = document.createElement("strong");
+      const badge = document.createElement("span");
+      title.textContent = item.service || "Service request";
+      badge.className = "tracking-badge";
+      badge.dataset.status = item.status;
+      badge.textContent = statuses.includes(item.status) ? item.status : "Other";
+      row.append(title, badge);
+      return row;
+    }));
+
+    const total = items?.length ?? 0;
+    const completed = totals.get("Completed") || 0;
+    const percent = total ? Math.round(100 * completed / total) : 0;
+    byId("deskRate").textContent = total ? percent + "%" : "–";
+    const rateBar = byId("deskRateBar");
+    const rateTrack = rateBar.parentElement;
+    rateBar.value = percent;
+    rateTrack.hidden = !total;
+    rateTrack.style.setProperty("--desk-rate", percent + "%");
+    byId("deskRateNote").textContent = total ? completed + " of " + total + " requests completed" : "No completion data to display.";
+  }
+
+  let adminItems = null;
+  let toastTimer;
+  function updateAnalytics() {
+    if (!adminItems) return;
+    const period = Number(byId("analyticsPeriod").value);
+    const now = new Date();
+    const day = 86400000;
+    const midnight = Math.floor((now.getTime() + 19800000) / day) * day - 19800000;
+    const items = period ? adminItems.filter(item => (item.createdAt?.toMillis() ?? 0) >= midnight - (period - 1) * day) : adminItems;
+    byId("reportPeriod").textContent = byId("analyticsPeriod").selectedOptions[0].textContent + " · India time";
+    byId("metricAll").textContent = items.length;
+    for (const status of statuses) byId(metricId(status)).textContent = items.filter(item => item.status === status).length;
+    const counts = new Map();
+    for (const item of items) counts.set(item.service, (counts.get(item.service) || 0) + 1);
+    renderProgress(items, now);
+    renderBars("serviceCounts", [...counts].sort((a, b) => b[1] - a[1]));
+    renderBars("statusCounts", statuses.map(status => [status, items.filter(item => item.status === status).length]));
+  }
+
+  let studioUID = "";
+  function closeStudio() {
+    byId("studioPanel").replaceChildren();
+    studioUID = "";
+  }
+  function openStudio() {
+    if (role !== "Admin" || !auth.currentUser) return;
+    if (studioUID === auth.currentUser.uid && byId("studioPanel").firstChild) {
+      byId("studioPanel").firstChild.contentWindow.postMessage({ type: "rdc-print-authorized" }, location.origin);
+      return;
+    }
+    closeStudio();
+    studioUID = auth.currentUser.uid;
+    const frame = document.createElement("iframe");
+    frame.title = "Digital Printing Studio";
+    frame.src = "printing/aadhaar-print.html";
+    frame.allowFullscreen = true;
+    frame.addEventListener("load", () => {
+      if (role === "Admin" && studioUID === auth.currentUser?.uid && frame.isConnected)
+        frame.contentWindow.postMessage({ type: "rdc-print-authorized" }, location.origin);
+    });
+    byId("studioPanel").append(frame);
+  }
+  window.addEventListener("message", event => {
+    const frame = byId("studioPanel").firstChild;
+    if (event.origin !== location.origin || !frame || event.source !== frame.contentWindow) return;
+    if (event.data === "rdc-studio-ready" && role === "Admin" && auth.currentUser?.uid === studioUID)
+      frame.contentWindow.postMessage({ type: "rdc-print-authorized" }, location.origin);
+    if (event.data === "rdc-close-studio") document.querySelector('[data-admin-tab="adminRequests"]').click();
+  });
+  window.addEventListener("pagehide", closeStudio);
+  window.addEventListener("pageshow", () => {
+    if (!byId("studioPanel").hidden && role === "Admin") openStudio();
+  });
+  let role = "";
+  const panelMotion = preparePanelTransition();
+  const customerMotion = preparePanelTransition();
+  function showCustomerTab() {
+    const isCustomer = role === "Customer";
+    const previous = document.body.dataset.customerView;
+    const hash = location.hash;
+    const requestsOpen = isCustomer && hash === "#myRequests";
+    const requests = byId("myRequests");
+    const overview = byId("top");
+    const requestsWereHidden = requests.hidden;
+    const overviewWasHidden = overview.hidden;
+    const servicesOpen = ["#top", "#services", "#schemes", "#contact"].includes(hash);
+    const changingPanel = isCustomer && previous && (previous === "requests") !== requestsOpen;
+    if (changingPanel) {
+      const outgoing = requestsOpen ? overview : requests;
+      const incoming = requestsOpen ? requests : overview;
+      customerMotion.swap(outgoing, incoming, requestsOpen ? 1 : -1,
+        requestsOpen ? "translateY(12px) scale(.99)" : "translateX(-14px)",
+        requestsOpen ? "translateX(-14px)" : "translateY(9px) scale(.99)");
+    } else if (!isCustomer || !previous) {
+      customerMotion.reset();
+      overview.hidden = !isCustomer || requestsOpen;
+      requests.hidden = !requestsOpen;
+    }
+    if (requestsOpen && (changingPanel || requestsWereHidden)) rings.customer.replay();
+    if (isCustomer && !requestsOpen && overviewWasHidden && !servicesOpen) {
+      staggerIn(overview.querySelectorAll(".hero .panel, #recentRequests"));
+    }
+    byId("customerTabs").hidden = !isCustomer;
+    document.body.classList.toggle("services-view", servicesOpen);
+    if (isCustomer) {
+      document.body.dataset.customerView = requestsOpen ? "requests" : servicesOpen ? "services" : "overview";
+    } else {
+      delete document.body.dataset.customerView;
+    }
+    const selected = requestsOpen ? "requestsTab" : servicesOpen ? "servicesTab" : "overviewTab";
+    for (const id of ["overviewTab", "servicesTab", "requestsTab"]) {
+      byId(id).setAttribute("aria-current", id === selected ? "page" : "false");
+    }
+    if (isCustomer && previous && (hash === "#myRequests" || hash === "#overview" || hash === "#top")) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    if (isCustomer && servicesOpen && hash !== "#top")
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+  }
+
+  window.addEventListener("hashchange", showCustomerTab);
+  onIdTokenChanged(auth, async user => {
+    const change = ++authChange;
+    panelMotion.reset();
+    if (user?.uid !== studioUID) closeStudio();
+    unsubscribeRequests?.();
+    unsubscribeRequests = undefined;
+    clearAdminRequests();
+    byId("customerRequestList").replaceChildren();
+    byId("recentList").replaceChildren();
+    byId("customerProgress").hidden = true;
+    rings.customer.update(null, "Awaiting request data");
+    byId("rdcToast").textContent = "";
+    byId("adminPortal").hidden = true;
+    role = "";
+    delete document.body.dataset.workspace;
+    showCustomerTab();
+    if (!user) {
+      document.documentElement.style.visibility = "hidden";
+      location.replace("login.html");
+      return;
+    }
+
+    const token = await user.getIdTokenResult().catch(() => null);
+    if (change !== authChange) return;
+    const isAdmin = token?.claims.admin === true;
+    role = isAdmin ? "Admin" : "Customer";
+    document.body.dataset.workspace = role.toLowerCase();
+    if(isAdmin) byId("hello").textContent = greeting()+", "+(user.displayName || "Admin").split(/\s+/)[0]+"!";
+    if (!isAdmin) closeStudio();
+    else if (!byId("studioPanel").hidden) openStudio();
+    showCustomerTab();
+    byId("customerLinks").hidden = isAdmin;
+    byId("waFloat").hidden = isAdmin;
+    byId("adminPortal").hidden = !isAdmin;
+    const view = isAdmin ? {
+      collection: query(requests, orderBy("createdAt", "desc")),
+      status: byId("requestStatus"),
+      render: renderRequests,
+      clear: clearAdminRequests
+    } : {
+      collection: query(requests, where("uid", "==", user.uid)),
+      status: byId("customerRequestStatus"),
+      render: renderCustomerRequests,
+      clear: () => {
+        byId("customerRequestList").replaceChildren();
+        byId("recentList").replaceChildren();
+        byId("customerProgress").hidden = true;
+        rings.customer.update(null, "Request data unavailable");
+      }
+    };
+    view.status.textContent = "Loading requests…";
+    unsubscribeRequests = onSnapshot(view.collection, snapshot => {
+      if (change === authChange) view.render(snapshot);
+    }, () => {
+      if (change !== authChange) return;
+      view.clear();
+      if (isAdmin) {
+        byId("deskRecentStatus").textContent = "Requests are unavailable. Reload to try again.";
+        byId("deskRateNote").textContent = "Request data unavailable.";
+        byId("analyticsStatus").textContent = "Analytics unavailable. Reload the page to try again.";
+        byId("completionCaption").textContent = "Request data unavailable.";
+      }
+      view.status.textContent = "Requests unavailable. Reload the page to try again.";
+    });
+    document.documentElement.style.visibility = "visible";
+    document.documentElement.classList.add("go");
+    dispatchEvent(new Event("rdc:dashboard-ready"));
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const tabs = [...document.querySelectorAll("[data-admin-tab]")];
+    for (const tab of tabs) tab.title=tab.textContent.trim();
+    const panels = tabs.map(tab => byId(tab.dataset.adminTab));
+
+    for (const id of ["adminStatus", "customerStatus"]) {
+      const select = byId(id);
+      select.add(new Option("All statuses", ""));
+      for (const status of statuses) select.add(new Option(id === "customerStatus" && status === "New" ? "Submitted" : status, status));
+      select.addEventListener("change", filterRequests);
+    }
+    byId("adminSearch").addEventListener("input", filterRequests);
+    byId("portalSearch").addEventListener("input", event => {
+      const search = event.target.value.trim().toLowerCase();
+      const cards = [...document.querySelectorAll(".gov-link")];
+      cards.forEach(card => card.hidden = !card.textContent.toLowerCase().includes(search));
+      byId("portalEmpty").hidden = cards.some(card => !card.hidden);
+    });
+    byId("analyticsPeriod").addEventListener("change", updateAnalytics);
+    byId("toggleAdminNav").onclick = event => {
+      const nav = byId("adminNavigation");
+      nav.inert = !nav.inert;
+      event.currentTarget.setAttribute("aria-expanded", String(!nav.inert));
+      byId("adminPortal").classList.toggle("nav-collapsed", nav.inert);
+    };
+    for (const shortcut of document.querySelectorAll("[data-desk-open]")) {
+      shortcut.onclick = () => {
+        const tab = tabs.find(item => item.dataset.adminTab === shortcut.dataset.deskOpen);
+        tab.click();
+        const heading = byId(tab.dataset.adminTab).querySelector("h2");
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus();
+        } else {
+          (tab.closest("nav").inert ? byId("toggleAdminNav") : tab).focus();
+        }
+      };
+    }
+    for (const button of document.querySelectorAll("[data-profile]")) button.onclick = () => byId("accountRole").click();
+    for (const tab of tabs) tab.addEventListener("click", () => {
+      if (role !== "Admin") return;
+      const previous = tabs.findIndex(button => button.getAttribute("aria-pressed") === "true");
+      const next = tabs.indexOf(tab);
+      const panel = panels[next];
+      if (previous !== next) {
+        tabs[previous].setAttribute("aria-pressed", "false");
+        tab.setAttribute("aria-pressed", "true");
+        panelMotion.swap(panels[previous], panel, Math.sign(next - previous));
+        staggerIn(panel.querySelectorAll(".rdc-filters"));
+        if (panel.id === "adminAnalytics") rings.admin.replay();
+      }
+      if (panel.id === "studioPanel") openStudio();
+      else closeStudio();
+    });
+
+    const dialog = byId("profileDialog");
+    const profileForm = byId("profileForm");
+    const photoInput = byId("profileFile");
+    const preview = byId("profilePreview");
+    const status = byId("profileStatus");
+    const save = byId("profileSave");
+    let opening = 0;
+    function showPhoto(data) {
+      profilePhoto = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data || "") ? data : "";
+      preview.hidden = !profilePhoto;
+      byId("profileInitial").hidden = Boolean(profilePhoto);
+      if (profilePhoto) preview.src = profilePhoto;
+      else preview.removeAttribute("src");
+    }
+    function setAvatar(photo) {
+      const button = byId("profileBtn");
+      button.textContent = "👤";
+      if (photo) {
+        const image = document.createElement("img");
+        image.className = "portal-avatar";
+        image.alt = "";
+        image.src = photo;
+        button.replaceChildren(image);
+      }
+    }
+    let profileUID = null;
+    let avatarVersion = 0;
+    onIdTokenChanged(auth, async user => {
+      if (profileUID === (user?.uid ?? null)) return;
+      profileUID = user?.uid ?? null;
+      const version = ++avatarVersion;
+      dialog.classList.remove("profile-motion");
+      if (dialog.open) dialog.close();
+      profileForm.reset();
+      showPhoto("");
+      setAvatar("");
+      if (!user) return;
+      const saved = await getDoc(doc(db, "rdcProfiles", user.uid)).catch(() => null);
+      const photo = saved?.data()?.photo;
+      if (version === avatarVersion && auth.currentUser?.uid === user.uid && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo || "")) setAvatar(photo);
+    });
+
+    function showProfileCompletion(profile) {
+      const fields = [
+        ["Display name", Boolean(profile.name?.trim())],
+        ["Contact phone", Boolean(profile.phone?.trim())],
+        ["Profile picture", Boolean(profile.photo)]
+      ];
+      const count = fields.filter(([, done]) => done).length;
+      const percent = Math.round(100 * count / fields.length);
+      byId("profilePercent").hidden = false;
+      rings.profile.update(percent, "Profile completion " + percent + "%");
+      byId("profileCompletionLabel").textContent = count + " of " + fields.length + " added";
+      byId("profileChecklist").replaceChildren(...fields.map(([label, done]) => {
+        const li = document.createElement("li");
+        const state = document.createElement("span");
+        state.textContent = done ? "Added" : "To add";
+        li.append(label, state);
+        li.classList.toggle("complete", done);
+        return li;
+      }));
+      byId("profileProgress").hidden = false;
+      staggerIn(byId("profileChecklist").children);
+    }
+
+    function updateProfileSummary(user, name) {
+      const label = name.trim() || user.displayName || (role === "Admin" ? "Administrator" : "Customer");
+      byId("hello").textContent = greeting() + ", " + label.split(/\s+/)[0] + "!";
+      byId("profileIdentity").textContent = label;
+      byId("profileInitial").textContent = Array.from(label)[0]?.toLocaleUpperCase() || "R";
+      byId("profileRole").textContent = role === "Admin" ? "Administrator" : "Customer";
+      byId("profileEmailBadge").textContent = user.emailVerified ? "Email verified" : "Email unverified";
+      byId("profileEmailBadge").classList.toggle("verified", user.emailVerified);
+      byId("profileTitle").textContent = role === "Admin" ? "Administrator profile" : "My profile";
+      const joined = Date.parse(user.metadata?.creationTime || "");
+      byId("profileJoined").textContent = Number.isFinite(joined)
+        ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" }).format(joined)
+        : "Unavailable";
+      const lastSeen = Date.parse(user.metadata?.lastSignInTime || "");
+      byId("profileLastSignIn").textContent = Number.isFinite(lastSeen)
+        ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(lastSeen)
+        : "Unavailable";
+    }
+
+    const openProfile = async () => {
+      const user = auth.currentUser;
+      if (!user || !role || dialog.open) return;
+      const current = ++opening;
+      profileForm.reset();
+      byId("profileEmail").value = user.email || "";
+      updateProfileSummary(user, user.displayName || "");
+      byId("profileProgress").hidden = true;
+      byId("profilePercent").hidden = true;
+      rings.profile.update(null, "Profile completion loading");
+      status.textContent = "Loading profile…";
+      byId("profileName").readOnly = true;
+      byId("profilePhone").readOnly = true;
+      save.disabled = true;
+      photoInput.disabled = true;
+      byId("profileRemove").disabled = true;
+      showPhoto("");
+      dialog.classList.add("profile-motion");
+      dialog.showModal();
+      try {
+        const saved = (await getDoc(doc(db, "rdcProfiles", user.uid))).data();
+        if (!dialog.open || current !== opening || auth.currentUser !== user) return;
+        byId("profileName").value = saved?.name ?? user.displayName ?? "";
+        byId("profilePhone").value = saved?.phone ?? "";
+        showPhoto(saved?.photo);
+        updateProfileSummary(user, byId("profileName").value);
+        showProfileCompletion({ name: byId("profileName").value, phone: saved?.phone, photo: profilePhoto });
+        status.textContent = "";
+        byId("profileName").readOnly = false;
+        byId("profilePhone").readOnly = false;
+        save.disabled = false;
+        photoInput.disabled = false;
+        byId("profileRemove").disabled = false;
+      } catch { if (dialog.open && current === opening) status.textContent = "Profile unavailable. Reopen this page to retry."; }
+    };
+    byId("profileName").addEventListener("input", event => { if (auth.currentUser) updateProfileSummary(auth.currentUser, event.target.value); });
+    byId("profileBtn").addEventListener("click", openProfile);
+    byId("accountRole").addEventListener("click", openProfile);
+    dialog.addEventListener("close", () => { if (!dialog.open) opening++; });
+    byId("profileClose").addEventListener("click", () => dialog.close());
+    byId("profileRemove").addEventListener("click", () => {
+      photoInput.value = "";
+      showPhoto("");
+      status.textContent = "Save changes to remove the photo.";
+    });
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      const current = opening;
+      save.disabled = true;
+      photoInput.disabled = true;
+      byId("profileRemove").disabled = true;
+      try {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) throw Error();
+        const image = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        const side = Math.min(image.width, image.height);
+        canvas.width = canvas.height = 192;
+        canvas.getContext("2d").drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 192, 192);
+        image.close();
+        if (!dialog.open || current !== opening) return;
+        showPhoto(canvas.toDataURL("image/jpeg", 0.8));
+        status.textContent = "Photo ready. Save profile to apply.";
+      } catch { if (dialog.open && current === opening) status.textContent = "Choose a JPG, PNG or WebP picture up to 5 MB."; }
+      finally {
+        if (dialog.open && current === opening) {
+          save.disabled = false;
+          photoInput.disabled = false;
+          byId("profileRemove").disabled = false;
+        }
+      }
+    });
+    profileForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const user = auth.currentUser;
+      if (!user || save.disabled) return;
+      const current = opening;
+      const photo = profilePhoto;
+      save.disabled = true;
+      photoInput.disabled = true;
+      byId("profileRemove").disabled = true;
+      byId("profileName").readOnly = true;
+      byId("profilePhone").readOnly = true;
+      status.textContent = "Saving changes…";
+      try {
+        const profile = {
+          name: byId("profileName").value.trim(),
+          phone: byId("profilePhone").value.trim(),
+          photo
+        };
+        if (!profile.name) { status.textContent = "Enter a display name."; return; }
+        await setDoc(doc(db, "rdcProfiles", user.uid), profile);
+        if (auth.currentUser === user) { avatarVersion++; setAvatar(photo); }
+        if (dialog.open && current === opening) {
+          showProfileCompletion(profile);
+          updateProfileSummary(user, profile.name);
+          status.textContent = "Profile saved.";
+        }
+      } catch { if (dialog.open && current === opening) status.textContent = "Could not save profile. Please try again."; }
+      finally {
+        if (dialog.open && current === opening) {
+          byId("profileName").readOnly = false;
+          byId("profilePhone").readOnly = false;
+          save.disabled = false;
+          photoInput.disabled = false;
+          byId("profileRemove").disabled = false;
+        }
+      }
+    });
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const logoutButton = document.getElementById("logoutBtn");
+    if (logoutButton) {
+      logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Signing out...";
+        try {
+          document.documentElement.classList.add("rdc-logout");
+          await signOut(auth);
+        } catch (error) {
+          document.documentElement.classList.remove("rdc-logout");
+          console.error("Logout failed:", error);
+          logoutButton.disabled = false;
+          logoutButton.textContent = "Logout";
+          alert("Could not log out. Please try again.");
+        }
+      });
+    }
+  });
+</script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+.rdc-login,.rdc-dashboard{font-family:Manrope,"Noto Sans Bengali",system-ui,sans-serif}
+.rdc-login{background:radial-gradient(ellipse at 72% 30%,#553865 0,transparent 50%),linear-gradient(125deg,#140f19,#251829);color:#fff4ec}
+.rdc-login .background{opacity:.32}
+.login-layout{width:min(1060px,94vw);display:grid;grid-template-columns:1fr minmax(290px,430px);gap:clamp(25px,7vw,100px);align-items:center;margin:clamp(24px,6vh,75px) auto}
+.login-brand .logo,.rdc-login #launch .logo{margin:0 0 22px;width:62px;height:62px;animation:none}
+.login-brand p{color:#e8c59e;font-weight:800;letter-spacing:.13em;font-size:.8rem}
+.login-brand div:not(.logo){font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:clamp(2.1rem,5.8vw,4.5rem);line-height:1.04;letter-spacing:-.055em;margin:14px 0 20px}
+.login-brand small{color:#d6bddb}
+.rdc-login .container{width:100%;max-width:none;margin:0;position:relative;padding:clamp(20px,4vw,38px);border-radius:26px;border:1px solid #f4d9ff50;background:linear-gradient(136deg,#faf0ff23,#f4c8ff0c);backdrop-filter:blur(16px);box-shadow:0 30px 80px #09040f80;animation:panel-arrival .58s both}
+.rdc-login .container:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 37%,#fff3 49%,transparent 59%);background-size:240% 100%;animation:glass-sweep 1.05s .15s both}
+.rdc-login .role-picker{animation:panel-arrival .55s .16s both}
+.rdc-login form{animation:panel-arrival .55s .24s both}
+.rdc-login .main-btn{background:linear-gradient(110deg,#623d83,#865ca0)}
+.rdc-login input{min-width:0}
+#launch:not([hidden]){position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:10px;background:radial-gradient(circle,#46265e,#100a19 70%);overflow:hidden;isolation:isolate}
+#launch .logo{animation:launch-logo 1s both}
+#launch button{position:absolute;bottom:30px;padding:11px 18px;border:1px solid #baa4c9;border-radius:999px;color:#fff;background:#291935;cursor:pointer}
+.warp{position:absolute;inset:0;z-index:-1}
+.warp i{position:absolute;left:50%;top:50%;width:1px;height:2px;transform:rotate(var(--angle))}
+.warp i:after{content:"";position:absolute;width:clamp(40px,14vw,180px);height:2px;background:linear-gradient(90deg,transparent,#d5a5ff,#fff);animation:warp-flight .85s var(--delay) both}
+@keyframes panel-arrival{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes glass-sweep{from{background-position:100% 0;opacity:.7}to{background-position:0 0;opacity:0}}
+@keyframes warp-flight{from{transform:translateX(18px) scaleX(.15);opacity:0}45%{opacity:.9}to{transform:translateX(62vw) scaleX(1.45);opacity:0}}
+@keyframes launch-logo{from{opacity:0;scale:.75}35%,70%{opacity:1;scale:1}to{opacity:.4;scale:1.12}}
+
+html:has(.rdc-dashboard){background:#f6f1ed}
+.rdc-dashboard{--ink:#281f2c;--mut:#62536a;--v:#754b90;--cy:#70418b;--gb:#e4d8e4;background:#f6f1ed;color:var(--ink);min-height:100vh}
+.rdc-dashboard:before,.rdc-dashboard:after,.rdc-dashboard .gl{display:none}
+.rdc-dashboard header,.rdc-dashboard header.sc{background:#281d31f2;border-color:#594264;color:#fff5ed;backdrop-filter:blur(10px);box-shadow:0 10px 24px #271d3420}
+.rdc-dashboard header a,.rdc-dashboard .brand small{color:#f1dfee}
+.rdc-dashboard .logo{animation:none;flex:none}
+.rdc-dashboard .hero{background:linear-gradient(120deg,#291e32,#4c305a);border:0;color:#fff6ee}
+.rdc-dashboard .hero p{color:#f0ddea}
+.rdc-dashboard .hero .panel{background:#fdf0ff15;border-color:#e7c8f147;color:#fff}
+.rdc-dashboard .btn{border-radius:10px}
+.rdc-dashboard .btn-p,.rdc-dashboard .btn-s{background:#63427a;color:#fff;border-color:transparent;box-shadow:none}
+.rdc-dashboard .btn-o{background:#fff9f4;color:#4b305b;border:1px solid #dccbdf}
+.rdc-dashboard header .btn-o,.rdc-dashboard .hero .btn-o{color:#fff4ed;background:#f7e9ff16;border-color:#f7e9ff40}
+.rdc-dashboard .box,.rdc-dashboard .cbox,.rdc-dashboard .request,.rdc-dashboard .gov-link,.rdc-dashboard .report-card,.rdc-dashboard .metric{background:#fffbf8;border:1px solid #e5d8e4;border-radius:15px;color:#2c2233;box-shadow:0 3px 9px #3e25430a;text-align:left}
+.rdc-dashboard .box span,.rdc-dashboard .gov-link small,.rdc-dashboard .report-card p,.rdc-dashboard .tracking-meta,.rdc-dashboard .cbox p{color:#605166}
+.rdc-dashboard .box b,.rdc-dashboard .metric strong,.rdc-dashboard .processing summary,.rdc-dashboard .cbox .l{color:#694283}
+.rdc-dashboard #weeklyTrend li{color:#50355f}
+.rdc-dashboard .box:hover,.rdc-dashboard .gov-link:hover{border-color:#b58ac6;box-shadow:0 8px 26px #4a285a16}
+.rdc-dashboard .admin-tabs{padding:10px;background:#eee5efcf;border:1px solid #e0d4e3;border-radius:16px;backdrop-filter:blur(10px)}
+.rdc-dashboard .admin-tabs .btn{padding:10px 13px;text-align:left}
+.rdc-dashboard .customer-tabs [aria-current="page"],.rdc-dashboard .admin-tabs [aria-pressed="true"]{color:white;background:#624179}
+#adminPortal>h1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rdc-filters{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.rdc-filters label{display:grid;gap:4px;font-size:.84rem;font-weight:700;max-width:100%}
+.rdc-filters input,.rdc-filters select,#toggleAdminNav,#requestList select{font:inherit;padding:8px 11px;border:1px solid #ceb9d3;border-radius:9px;background:#fffaf7;color:#362540;max-width:100%}
+#toggleAdminNav{font-size:.85rem;cursor:pointer}
+.rdc-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:14px 0}
+.rdc-steps{display:flex;gap:6px;flex-wrap:wrap}
+.rdc-steps span{padding:2px 8px;border-radius:8px;background:#efe8f1;color:#5a4962;font-size:.8rem}
+.rdc-steps .done{background:#e0c9ec;color:#482458}
+#recentRequests{padding-block:22px}#recentList{padding-inline-start:20px;margin-top:10px}
+.services-view .hero,.services-view #recentRequests{display:none}
+#rdcToast:not(:empty){position:fixed;right:16px;bottom:16px;z-index:60;background:#2e2037;color:white;padding:12px 16px;border-radius:12px;animation:panel-arrival .2s both}
+.rdc-dashboard .processing[open]>div{animation:panel-arrival .24s both}
+.rdc-dashboard footer{color:#514456}
+@media(max-width:700px){.login-layout{grid-template-columns:minmax(0,1fr);gap:18px;width:min(430px,92vw)}.login-brand div:not(.logo){display:none}.login-brand .logo{float:left;width:42px;height:42px;margin:0 11px 0 0}.login-brand p{margin:0}.rdc-dashboard .nav{min-height:65px;height:auto;padding:8px;gap:6px}.rdc-dashboard .brand{font-size:.75rem;gap:6
