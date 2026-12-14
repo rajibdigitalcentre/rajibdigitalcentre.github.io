@@ -5,7 +5,7 @@ const name = 'rdc-tools-1.0.1@' + scope;
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const assets = await caches.open(name);
-  await Promise.all(['index.html', 'login.html', ''].map(path => assets.delete(scope + path)));
+  await Promise.all(['index.html', 'login.html', '', 'workers/portrait-worker.js', 'workers/image-worker.js'].map(path => assets.delete(scope + path)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', event => {
@@ -28,8 +28,14 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(name);
     const key = scope + file;
     const hit = await cache.match(key);
-    if (hit) return hit;
-    const res = await fetch(req);
+    if (hit && file!=='offline.json') return hit;
+    const res = await fetch(req, file.startsWith('workers/') ? {cache:'no-cache'} : {}).catch(e=>{if(hit)return hit;throw e});
+    if(file==='offline.json' && res.ok){
+      const manifest=await res.clone().json();
+      manifest.paths=manifest.paths.filter(p=>!/^libraries\/ort[.-]|^models\/(human|face)\.onnx$/.test(p));
+      for(const path of ['ort-runtime.js','ort-engine.js','ort-engine.wasm','human.bin','face.bin'])manifest.paths.push('workers/'+path);
+      return Response.json(manifest);
+    }
     if (res.status === 200 && !res.redirected) {
       try { await cache.put(key, res.clone()); } catch {}
     }

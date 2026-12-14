@@ -1,9 +1,35 @@
-import * as ort from '../libraries/ort.wasm.min.mjs';
-ort.env.wasm.numThreads=1;
-ort.env.wasm.wasmPaths=new URL('../libraries/',import.meta.url).href;
+// Private local processing. All AI dependencies are next to this worker.
+const config={
+  "human": {
+    "file": "human.bin",
+    "name": "PP-HumanSeg 2023mar",
+    "license": "human-LICENSE.txt",
+    "bytes": 6163938,
+    "sha256": "552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24",
+    "input": 192,
+    "upstream": "https://github.com/opencv/opencv_zoo/blob/main/models/human_segmentation_pphumanseg/human_segmentation_pphumanseg_2023mar.onnx"
+  },
+  "face": {
+    "file": "face.bin",
+    "name": "YuNet 2023mar",
+    "license": "face-LICENSE.txt",
+    "bytes": 232589,
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "input": 640,
+    "upstream": "https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+  }
+};
+async function runtime(){
+  let ort;
+  try { ort=await import('./ort-runtime.js'); }
+  catch(e){ throw new Error('Cannot load workers/ort-runtime.js. Upload the full workers folder. '+e.message); }
+  ort.env.wasm.numThreads=1;
+  ort.env.wasm.wasmPaths={mjs:new URL('./ort-engine.js',import.meta.url).href, wasm:new URL('./ort-engine.wasm',import.meta.url).href};
+  return ort;
+}
 const report=(title,f)=>postMessage({progress:[title,f]});
 async function model(id){
-  const config=await (await fetch(new URL('../models/config.json',import.meta.url))).json();
+
   const spec=config[id],key='rdc-v1-'+spec.sha256;
   async function valid(bytes){
     if(bytes?.length!==spec.bytes)return false;
@@ -25,8 +51,8 @@ async function model(id){
     });
     if(await valid(cached)){db.close();return cached}
   }catch{db=null}
-  const response=await fetch(new URL('../models/'+spec.file,import.meta.url));
-  if(!response.ok)throw new Error('Model unavailable. Reconnect or restore the models folder, then retry.');
+  const response=await fetch(new URL('./'+spec.file,import.meta.url));
+  if(!response.ok)throw new Error('Cannot load workers/'+spec.file+' (HTTP '+response.status+'). Restore the workers folder.');
   const reader=response.body.getReader(),length=spec.bytes;
   const bytes=new Uint8Array(length);
   let pos=0;
@@ -65,9 +91,12 @@ function face(outputs,w,h){
 }
 self.onmessage=async({data:{id,pixels,aspect}})=>{
   try{
+    const ort=await runtime();
     const bytes=await model(id);
     report('Starting local AI…',.6);
-    const session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']});
+    let session;
+    try { session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']}); }
+    catch(e){throw new Error('Check workers/ort-engine.js and ort-engine.wasm. '+e.message)}
     const {width:w,height:h,data}=pixels;
     const count=w*h,arr=new Float32Array(count*3);
     for(let i=0;i<count;i++)for(let ch=0;ch<3;ch++){
