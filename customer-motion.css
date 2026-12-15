@@ -1,0 +1,284 @@
+/* RDC Folio. Styles are limited to the signed-in customer workspace. */
+body.rdc-dashboard.folioReady[data-workspace=customer]{
+ --page:#f6f8fc;--text:#102337;--dim:#526378;--tile:#fff;--paper:#fff;--line:#dbe3ec;--accent:#1054ba;--pop:#c9f674;--mut:#516679;--ink:var(--text);
+ --glow:#e4efff;--curve:cubic-bezier(.2,.78,.18,1);background:var(--page)!important;color:var(--text);overflow-x:clip
+}
+body.rdc-dashboard.night.folioReady[data-workspace=customer]{--page:#091422;--text:#eef5ff;--dim:#b2c0d3;--tile:#152538;--paper:#142337;--line:#31445e;--accent:#9fcaff;--mut:#abc2db;--glow:#102a48}
+body.folioReady[data-workspace=customer]::before,body.folioReady[data-workspace=customer]::after,
+body.folioReady[data-workspace=customer] #glassLens,body.folioReady[data-workspace=customer] #serviceGrid .glassLight,
+body.folioReady[data-workspace=customer] #customerLinks,body.folioReady[data-workspace=customer] header #accountRole,
+body.folioReady[data-workspace=customer] header #profileBtn,body.folioReady[data-workspace=customer] header .brand small,
+body.folioReady[data-workspace=customer] #customerTabs .rdc-tab-marker,body.folioReady[data-workspace=customer] #customerTabs .btn:after,
+body.folioReady[data-workspace=customer] #top .hero,body.folioReady[data-workspace=customer] #top .head h2:after,
+body.folioReady[data-workspace=customer] #services .head p,body.folioReady[data-workspace=customer] #serviceGrid .ico,
+body.folioReady[data-workspace=customer] #serviceGrid .box[hidden],body.folioReady[data-workspace=customer] #top [hidden],
+body.folioReady[data-workspace=customer].services-view #folioHome,body.folioReady[data-workspace=customer].services-view #recentRequests,
+body.folioReady[data-workspace=customer] #customerTabs[hidden]{display:none!important}
+body.folioReady[data-workspace=customer] #prog{background:#3775ed;box-shadow:none}
+body.folioReady[data-workspace=customer] header{position:relative;top:0;margin:0 auto;padding:10px 0 4px;max-width:1180px;box-shadow:none!important;backdrop-filter:none;z-index:5}
+body.rdc-dashboard.folioReady[data-workspace=customer] header .wrap.nav{height:54px;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;max-width:1160px;padding:0 8px}
+body.folioReady[data-workspace=customer] header .brand{color:var(--text)!important;font-size:13px;letter-spacing:-.02em;gap:9px}
+body.folioReady[data-workspace=customer] .brand .logo{width:38px;height:38px;animation:none;box-shadow:0 3px 15px #11244311}
+body.folioReady[data-workspace=customer] header .portal-actions .btn,body.folioReady[data-workspace=customer] header .blueIcon{border-radius:24px!important;font-size:13px!important;margin-left:0!important;box-shadow:none}
+body.folioReady[data-workspace=customer] #customerTabs:not([hidden]){
+ display:flex!important;position:sticky;top:10px;z-index:34;align-items:center;justify-content:center;flex-flow:row nowrap;gap:3px;width:max-content;max-width:96%;margin:8px auto 0;
+ padding:6px;border-radius:60px;background:#102439f7;border:1px solid #53647766;box-shadow:0 9px 25px #0a243b21;backdrop-filter:blur(15px)
+}
+body.folioReady[data-workspace=customer] #customerTabs .btn{
+ display:flex;justify-content:center;align-items:center;min-width:0;min-height:39px;white-space:nowrap;line-height:1.2;font-size:13px;letter-spacing:0;padding:10px 16px;margin:0;border:0!important;border-radius:32px;background:transparent!important;color:#f1f8ff!important;box-shadow:none;transition:background .25s,transform .35s var(--curve),color .3s
+}
+body.folioReady[data-workspace=customer] #customerTabs .btn[aria-current=page]{background:#f7fcff!important;color:#0b2435!important}
+body.folioReady[data-workspace=customer] #customerTabs .btn:hover{background:#354d63!important;color:white!important;transform:translateY(-2px)}
+body.folioReady[data-workspace=customer] #customerTabs #quickFind{order:5;background:var(--pop)!important;color:#0b2633!important}
+body.folioReady[data-workspace=customer] #top>section{content-visibility:visible;contain-intrinsic-size:none;padding:52px 0;scroll-margin-top:82px}
+body.folioReady[data-workspace=customer] #top .wrap{max-width:1130px}
+body.folioReady[data-workspace=customer] #top .head,body.folioReady[data-workspace=customer] #myRequests .head{margin:0 0 20px;text-align:left;max-width:none;opacity:1;transform:none;animation:none}
+body.folioReady[data-workspace=customer] #top .head h2,body.folioReady[data-workspace=customer] #myRequests .head h2,#folioHome h1,#rdcJourney h2{font-size:clamp(33px,4vw,54px);line-height:1.08;letter-spacing:-.052em;font-weight:700;padding:0;animation:none}
+body.folioReady[data-workspace=customer] #top .head p{font-size:15px;color:var(--dim)!important}
+body.folioReady[data-workspace=customer] #top button{font-family:inherit;cursor:pointer}
+#folioHome{margin:0 auto;overflow:hidden;text-align:center;padding:clamp(36px,5vw,72px) 0 42px;background:radial-gradient(ellipse 55% 53% at 50% 54%,var(--glow),transparent);position:relative}
+body.folioReady[data-workspace=customer] #folioHome h1{margin:0 auto 10px;font-size:clamp(44px,6.4vw,85px);letter-spacing:-.065em;font-weight:750;line-height:1.01;color:var(--text);background:none;-webkit-text-fill-color:currentColor}
+.folioRotator{display:inline-block;vertical-align:top;overflow:hidden;line-height:1.14;padding:0 .08em .06em;color:var(--accent)}
+#folioWord{display:block;position:relative;z-index:0}
+#folioWord:before{content:"";position:absolute;bottom:9%;left:0;right:0;height:25%;border-radius:5px;background:var(--pop);z-index:-1;transform:rotate(-2deg);opacity:.7}
+.night #folioWord:before{opacity:.22}
+.folioRail{height:clamp(190px,19.2vw,274px);position:relative;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;max-width:1520px;margin:auto;mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent)}
+.folioRail:active{cursor:grabbing}
+.folioTrack{position:absolute;inset:0;display:grid;place-items:center;perspective:1150px;transform:translateY(var(--shift,0px))}
+.folioSlide{grid-area:1/1;position:relative;display:block;border:0;padding:0;background:none;width:clamp(126px,15.3vw,215px);height:clamp(126px,15.3vw,215px);outline-offset:6px;border-radius:20px}
+.folioArt{display:block;background-image:url('rdc-folio.webp');background-repeat:no-repeat;background-size:303% 303%;background-position:var(--ax,0%) var(--ay,0%);pointer-events:none}
+.pic1,.pic4,.pic7{--ax:50%}.pic2,.pic5,.pic8{--ax:100%}.pic3,.pic4,.pic5{--ay:50%}.pic6,.pic7,.pic8{--ay:100%}
+.pic9,.pic10,.pic11,.pic12{background-image:url('rdc-folio-extra.webp');background-size:202% 202%}.pic10,.pic12{--ax:100%}.pic11,.pic12{--ay:100%}
+.folioSlide .folioArt{width:100%;height:100%;border-radius:17px;border:4px solid #fff;box-shadow:0 9px 21px #12295026;transition:transform .45s var(--curve),box-shadow .4s;pointer-events:none}
+.folioSlide[aria-pressed=true] .folioArt{box-shadow:0 15px 28px #0d2d6338}
+.folioCaption,.folioActions{display:flex;align-items:center;justify-content:center;gap:12px}
+.folioCaption button{font-size:18px;border:1px solid var(--line);color:var(--text);background:var(--tile);border-radius:99px;width:39px;height:39px;padding:0;transition:transform .32s var(--curve)}
+.folioCaption button:disabled{opacity:.35}
+.folioCaption #folioChoice{width:auto;min-width:186px;border:0;background:none;font-size:15px;font-weight:700;line-height:1.2}
+.folioCaption .folioPause{font-size:12px;width:32px;height:32px}
+.folioActions{margin:24px 0 0;gap:20px}
+.folioActions a,.folioLinks a{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:12px;color:var(--text);transition:transform .35s var(--curve)}
+.folioActions .folioApply{background:var(--pop);color:#102637;padding:11px 11px 11px 22px;border-radius:50px}
+.folioApply b,.folioActions b{font-size:18px;font-weight:500;transition:transform .4s var(--curve)}
+.folioApply b{background:#12293a;color:#fff;display:grid;place-items:center;border-radius:50%;width:30px;height:30px}
+.folioActions a:hover b{transform:rotate(35deg)}
+body.folioReady[data-workspace=customer] #top #recentRequests{padding:22px 24px;border-radius:22px;background:var(--tile)!important;border:1px solid var(--line);width:calc(100% - 40px);max-width:1090px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;box-shadow:0 10px 24px #15385606}
+#top #recentRequests h2{font-size:19px;letter-spacing:-.04em}
+body.folioReady[data-workspace=customer] #top #recentRequests>a{font-size:14px;color:var(--accent)!important;font-weight:700}
+#top #recentList{list-style:none;grid-column:1/-1;display:flex;gap:10px;padding:0;margin:0;flex-wrap:wrap}
+#top #recentList li{background:var(--page);border-radius:13px;padding:12px 16px;font-size:14px;font-weight:600;flex:1 1 220px}
+#top #recentList li:before{content:"";display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin:0 9px 2px 0}
+body.folioReady[data-workspace=customer] #services .rdc-filters{align-items:center;display:flex;flex-wrap:wrap;gap:15px;margin:23px 0 25px}
+#services .rdc-filters>label:first-child{font-size:0;position:relative;flex:1 1 240px;display:block;max-width:370px}
+#services .rdc-filters>label:first-child:before{content:"";display:block;position:absolute;top:15px;left:17px;width:12px;height:12px;border:2px solid var(--dim);border-radius:50%;pointer-events:none}
+#services .rdc-filters>label:first-child:after{content:"";display:block;position:absolute;top:29px;left:30px;width:7px;height:2px;transform:rotate(45deg);background:var(--dim);pointer-events:none}
+body.folioReady[data-workspace=customer] #top #services #serviceSearch{display:block;width:100%;font-weight:500;line-height:1.4;font-family:inherit;font-size:15px;min-height:48px;padding:10px 12px 10px 45px;background:var(--tile)!important;border:1px solid var(--line);color:var(--text);border-radius:25px}
+#serviceSearch::placeholder{color:var(--dim);opacity:1}
+.folioChips{display:flex;gap:5px}
+.folioChips button,.folioReset{border:1px solid var(--line);border-radius:25px;color:var(--text);background:var(--tile);padding:11px 16px;font-size:14px;transition:background .24s,color .24s,transform .24s}
+.folioChips button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--page)}
+.folioCount{font-size:13px;white-space:nowrap;margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
+body.folioReady[data-workspace=customer] #top #serviceGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:none}
+body.rdc-dashboard.folioReady[data-workspace=customer] #top #serviceGrid button.box{
+ position:relative;display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;gap:0;overflow:hidden;isolation:isolate;min-width:0;max-width:100%;padding:0 21px 22px;
+ background:linear-gradient(170deg,rgba(var(--tint),.28),rgba(var(--tint),.04) 72%),var(--tile)!important;
+ border:1px solid var(--line)!important;box-shadow:0 3px 8px #111e3410!important;border-radius:24px;text-align:left;cursor:pointer;
+ opacity:1;animation:none!important;translate:none;rotate:none;transform:perspective(920px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translateY(var(--lift,0px))!important;
+ transition:transform .32s var(--curve),border-color .3s,box-shadow .35s;touch-action:manipulation
+}
+body.rdc-dashboard.folioReady[data-workspace=customer] #top #serviceGrid button.box[hidden]{display:none!important}
+#serviceGrid .box:before,#serviceGrid .box:after{display:none}
+.folioFolder{position:relative;pointer-events:none;width:100%;height:clamp(175px,18vw,222px);perspective:920px;display:flex;align-items:flex-end;justify-content:center;margin:0 auto 18px}
+.folioBack,.folioCover{position:absolute;bottom:1%;width:86%;height:55%;border-radius:15px}
+.folioBack{background:linear-gradient(120deg,rgba(var(--tint),1),rgba(var(--tint),.65));box-shadow:0 18px 20px -15px #011e3947;transform:rotate(-2deg)}
+.folioLeaf,.folioMain{display:block;position:absolute;bottom:13%;width:49%;max-width:158px;aspect-ratio:1;height:auto;transition:transform .68s var(--curve);transform-origin:50% 95%;border-radius:12px;border:3px solid #fff;box-shadow:0 6px 14px #1229492b}
+.folioLeaf{width:39%;bottom:15%;background:linear-gradient(180deg,#fff 0 14%,transparent 14%),repeating-linear-gradient(0deg,#f8fbff 0 8px,#cfdbeb 8px 10px);border-width:7px}
+.leftLeaf{transform:translate(-41%,-8%) rotate(-13deg)}
+.rightLeaf{transform:translate(41%,-10%) rotate(13deg);background:linear-gradient(145deg,#fff 0%,rgba(var(--tint),1) 60%,#fff)}
+.folioMain{transform:translateY(-10%) rotate(-3deg)}
+.folioCover{height:39%;background:linear-gradient(115deg,#ffffffa8,rgba(var(--tint),.48) 65%,#ffffff78),linear-gradient(0deg,rgba(var(--tint),.95),rgba(var(--tint),.08));backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);box-shadow:inset 0 1px 1px #fff8;border:1px solid #ffffff96;transform-origin:bottom center;transition:transform .6s var(--curve);clip-path:polygon(0 0,39% 0,48% 17%,100% 17%,100% 100%,0 100%)}
+.folioCover:before{content:"";position:absolute;left:10%;bottom:21%;width:17%;height:4px;border-radius:8px;background:#ffffffd1}
+#serviceGrid .folioLine{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+body.folioReady[data-workspace=customer] #top #serviceGrid h3{font-weight:750;font-size:clamp(19px,1.6vw,23px);line-height:1.13;letter-spacing:-.04em;margin:0;color:var(--text)!important}
+body.folioReady[data-workspace=customer] #top #serviceGrid .folioDesc{font-size:14px;color:var(--dim)!important;line-height:1.45;margin-top:6px;text-align:left}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b{padding:0;margin:0;display:grid;place-items:center;flex:0 0 38px;height:38px;background:var(--text);color:var(--page)!important;border-radius:100%;font-size:0;transform:translate(var(--pullX,0),var(--pullY,0));transition:transform .3s var(--curve),background .4s,color .4s}
+#serviceGrid .folioLine b .skiper-arrow{display:none}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:after{content:"↗";font:500 21px/1 Arial,sans-serif;display:block;transform:none;transition:transform .4s var(--curve)}
+#serviceGrid .box.pointed,#serviceGrid .box:focus-visible,#serviceGrid .box.peek{--lift:-5px}
+#serviceGrid .box.pointed .leftLeaf,#serviceGrid .box:focus-visible .leftLeaf,#serviceGrid .box.peek .leftLeaf{transform:translate(-56%,-20%) rotate(-21deg)}
+#serviceGrid .box.pointed .rightLeaf,#serviceGrid .box:focus-visible .rightLeaf,#serviceGrid .box.peek .rightLeaf{transform:translate(56%,-21%) rotate(21deg)}
+#serviceGrid .box.pointed .folioMain,#serviceGrid .box:focus-visible .folioMain,#serviceGrid .box.peek .folioMain{transform:translate(var(--pullX,0px),-24%) rotate(3deg)}
+#serviceGrid .box.pointed .folioCover,#serviceGrid .box:focus-visible .folioCover,#serviceGrid .box.peek .folioCover{transform:rotateX(-18deg)}
+body.folioReady[data-workspace=customer] #serviceGrid .box.pointed .folioLine b,body.folioReady[data-workspace=customer] #serviceGrid .box.peek .folioLine b{background:var(--pop);color:#112939!important}
+body.folioReady[data-workspace=customer] #serviceGrid .box.pointed .folioLine b:after{transform:rotate(45deg)}
+.folioLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:32px 0 3px}
+body.folioReady[data-workspace=customer] #top .folioLinks #waHero{color:var(--accent)!important;padding:0;background:transparent!important;box-shadow:none;border:none;font-size:14px}
+body.folioReady[data-workspace=customer] #top #rdcJourney{width:calc(100% - 36px);max-width:1090px;margin:0 auto;overflow:hidden;border-radius:33px;padding:0;background:linear-gradient(135deg,#102c50,#073d47);color:white}
+body.folioReady[data-workspace=customer] #top #rdcJourney h2{position:absolute;left:0;top:7%;color:#fff!important;font-size:clamp(25px,3vw,40px)}
+.folioPath{height:clamp(560px,56vw,700px);position:relative;width:84%;margin:auto}
+.folioPath svg{position:absolute;inset:0;width:100%;height:100%;color:#cafa6d;pointer-events:none}
+.folioDot{position:absolute;background:#d9ff8a;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 6px #dcff8d2a,0 0 22px #ccf978;transform:translate(-50%,-50%);pointer-events:none}
+body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath a,#rdcJourney .folioPath button{position:absolute;top:16.67%;left:22%;transform:translateY(-50%);max-width:70%;text-align:left;line-height:1.2;border:0;background:none;color:#f3fbff!important;font-size:clamp(20px,2.3vw,32px);font-weight:700;letter-spacing:-.035em;opacity:.73;transition:opacity .5s,translate .55s var(--curve);padding:8px 0}
+#rdcJourney .folioPath button{top:50%;left:auto;right:22%;text-align:right}
+body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath a:last-child{top:83.33%}
+body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath .reached{opacity:1;translate:0 -4px}
+#rdcJourney small{display:block;color:#c9dee8;font-weight:400;font-size:clamp(13px,1.4vw,17px);letter-spacing:0;margin-top:7px}
+#top #schemeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#top #schemeGrid .folioCrop{height:90px;width:100%;border-radius:15px;background-size:202% auto;--ay:76%}
+#top #schemeGrid .crop1{--ay:88%}
+body.folioReady[data-workspace=customer] #top #schemeGrid .box{gap:10px;animation:none;transform:none;padding:18px}
+body.folioReady[data-workspace=customer] #top #schemeGrid .box span,body.folioReady[data-workspace=customer] #top #schemeGrid .box b{color:var(--accent)!important}
+body.folioReady[data-workspace=customer] #top #contact .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.folioReady[data-workspace=customer] #top #contact .cbox{overflow-wrap:anywhere}
+body.folioReady[data-workspace=customer] #top #contact{padding-bottom:56px}
+body.folioReady[data-workspace=customer] #myRequests{padding-top:36px;scroll-margin-top:80px}
+body.folioReady[data-workspace=customer] #myRequests .request{border-radius:20px;padding:22px;margin:13px 0}
+body.folioReady[data-workspace=customer] #myRequests #customerRequestList .tracking-meta{color:var(--dim)!important;overflow-wrap:anywhere}
+body.folioReady[data-workspace=customer] #myRequests .rdc-steps .done{background:#c6f19a;color:#193721}
+body.folioReady[data-workspace=customer] #myRequests #customerStatus{background:var(--tile);color:var(--text);border-color:var(--line)}
+body.folioReady[data-workspace=customer] #myRequests #customerProgress{background:var(--tile)!important;color:var(--text)!important}
+body.folioReady[data-workspace=customer] #myRequests #customerProgress *:not(svg):not(circle){color:var(--text)!important}
+#folioPointer,.folioTap{pointer-events:none;position:fixed;z-index:56;border-radius:100%}
+#folioPointer{width:22px;height:22px;top:0;left:0;margin:-11px;opacity:0;border:1.5px solid #3474e5;background:#3474e511;transition:opacity .16s,width .25s,height .25s,margin .25s,background .25s}
+#folioPointer.onLink{width:38px;height:38px;margin:-19px;border-color:#3881d6b0;background:#64b2ff24}
+.folioTap{width:44px;height:44px;margin:-22px;border:2px solid #498cec;background:#72bdff45;animation:folioRipple .55s var(--curve) forwards}
+@keyframes folioRipple{0%{transform:scale(.24);opacity:.95}100%{transform:scale(1.8);opacity:0}}
+@media(hover:hover) and (pointer:fine){
+ .folioSlide:hover .folioArt{transform:translateY(-11px) rotate(-3deg)}
+ .folioCaption button:enabled:hover,.folioChips button:hover,.folioActions a:hover,.folioLinks a:hover{transform:translateY(-3px)}
+}
+@media(max-width:880px){
+ body.folioReady[data-workspace=customer] #top #serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .folioFolder{height:clamp(154px,27vw,218px)}
+ .folioLeaf,.folioMain{max-width:145px}
+ .folioCount{display:none}
+}
+@media(max-width:620px){
+ body.folioReady[data-workspace=customer] header .brand{font-size:11px}
+ body.folioReady[data-workspace=customer] header .brand span:last-child{max-width:104px}
+ body.folioReady[data-workspace=customer] #customerTabs:not([hidden]){top:6px;padding:5px;width:calc(100% - 22px);max-width:435px;gap:2px}
+ body.folioReady[data-workspace=customer] #customerTabs .btn{font-size:clamp(11px,3.2vw,13px);padding:8px 5px;flex:1 1 auto;min-height:37px}
+ body.folioReady[data-workspace=customer] #customerTabs #quickFind{font-size:0;flex:0 0 36px;padding:0}
+ body.folioReady[data-workspace=customer] #customerTabs #quickFind:before{content:"";position:absolute;top:10px;left:10px;width:11px;height:11px;border-radius:50%;border:2px solid #10283a}
+ body.folioReady[data-workspace=customer] #customerTabs #quickFind:after{content:"";position:absolute;inset:auto;display:block!important;left:22px;top:23px;width:7px;height:2px;background:#10283a;transform:rotate(45deg)}
+ body.folioReady[data-workspace=customer] #top .wrap{padding-inline:14px}
+ body.folioReady[data-workspace=customer] #top>section{padding:34px 0}
+ body.folioReady[data-workspace=customer] #top #recentRequests{width:calc(100% - 28px);padding:17px}
+ #top #recentList{gap:6px}
+ #top #recentList li{font-size:13px;padding:9px 12px}
+ #folioHome{padding:40px 0 30px}
+ body.folioReady[data-workspace=customer] #folioHome h1{font-size:clamp(40px,10.7vw,58px)}
+ .folioRail{height:175px}
+ .folioCaption{gap:7px}
+ .folioCaption #folioChoice{min-width:0;max-width:56%;font-size:14px}
+ .folioCaption button{width:36px;height:36px}
+ .folioActions a{font-size:13px;gap:8px}
+ .folioActions{gap:14px;margin-top:18px}
+ .folioActions .folioApply{padding:8px 8px 8px 16px}
+ body.folioReady[data-workspace=customer] #top #serviceGrid{gap:11px}
+ body.rdc-dashboard.folioReady[data-workspace=customer] #top #serviceGrid button.box{border-radius:17px;padding:0 11px 14px}
+ .folioFolder{height:clamp(108px,32vw,182px);margin:0 auto 13px}
+ .folioMain,.folioLeaf{border-width:2px;border-radius:7px}
+ .folioCover,.folioBack{width:91%;border-radius:10px}
+ .folioCover{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ body.folioReady[data-workspace=customer] #top #serviceGrid h3{font-size:clamp(15px,3.95vw,19px);line-height:1.17;overflow-wrap:anywhere}
+ body.folioReady[data-workspace=customer] #top #serviceGrid .folioDesc{font-size:12px;line-height:1.42}
+ body.folioReady[data-workspace=customer] #serviceGrid .folioLine b{height:25px;flex-basis:25px}
+ body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:after{font-size:16px}
+ #serviceGrid .folioLine{gap:4px}
+ body.folioReady[data-workspace=customer] #services .rdc-filters{gap:11px;margin:14px 0 20px}
+ #services .rdc-filters>label:first-child{max-width:none;flex-basis:100%}
+ .folioChips{width:100%;gap:4px}
+ .folioChips button{flex:auto;font-size:clamp(11px,3.2vw,14px);padding:10px 4px}
+ .folioLinks{gap:13px;padding-top:26px}.folioLinks a{font-size:13px}
+ body.folioReady[data-workspace=customer] #top #rdcJourney{width:calc(100% - 28px);border-radius:23px}
+ .folioPath{height:550px;width:90%}
+ body.folioReady[data-workspace=customer] #top #rdcJourney h2{top:3%;left:4%;font-size:22px}
+ #top #schemeGrid,body.folioReady[data-workspace=customer] #top #contact .cols{grid-template-columns:1fr}
+}
+@media(max-width:355px){
+ body.folioReady[data-workspace=customer] #customerTabs .btn{padding:7px 3px;font-size:10.5px}
+ body.folioReady[data-workspace=customer] header .brand .logo{width:30px;height:30px}
+ body.folioReady[data-workspace=customer] header .brand{gap:4px}
+ body.folioReady[data-workspace=customer] #serviceGrid .folioLine b{display:none}
+}
+@supports not (aspect-ratio:1){
+ .folioMain{height:68%}.folioLeaf{height:57%}
+}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){#folioPointer{display:none}}
+@media(prefers-reduced-motion:reduce){
+ body.folioReady[data-workspace=customer] #top #serviceGrid .box{transform:none!important}
+ #folioHome *,#serviceGrid *,#rdcJourney *{animation:none!important;transition:none!important}
+ #folioHome .folioArt{transform:none!important}
+ .folioPause,.folioTap{display:none}
+}
+.folioTrack,.folioPath svg{top:0;left:0;bottom:0;right:0}
+.folioTrack{width:100%;height:100%}
+body.folioReady[data-workspace=customer] header .blueIcon{background:var(--tile)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+body.folioReady[data-workspace=customer] #top #serviceGrid button.box.pointed{box-shadow:0 18px 32px -13px #12294940!important}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:after,.folioApply b:after{content:"";display:block;width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;box-sizing:border-box;transform:translate(1px,-1px)}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:before,.folioApply b:before{content:"";display:block;position:absolute;width:14px;height:2px;transform:rotate(-45deg);background:currentColor}
+body.folioReady[data-workspace=customer] #serviceGrid .box.pointed .folioLine b:after{transform:translate(1px,-1px)}
+body.folioReady[data-workspace=customer] #serviceGrid .box.pointed .folioLine b{transform:translate(var(--pullX,0),var(--pullY,0)) rotate(45deg)}
+.folioApply b{font-size:0;position:relative}
+.folioCaption .folioPause{font-size:0;position:relative}
+.folioPause:before{content:"";display:block;width:8px;height:10px;box-sizing:border-box;margin:auto;border-left:3px solid;border-right:3px solid}
+.folioPause[aria-label^="Play"]:before{border:5px solid transparent;border-right:none;border-left:8px solid}
+body.folioReady[data-workspace=customer] #myRequests .head h2:after{display:none}
+body.folioReady[data-workspace=customer] #myRequests .rdc-filters label,body.folioReady[data-workspace=customer] #myRequests #customerRequestStatus,body.folioReady[data-workspace=customer] #myRequests .request h3,body.folioReady[data-workspace=customer] #myRequests .head h2{color:var(--text)!important}
+body.folioReady[data-workspace=customer] #myRequests #customerProgress{--ring-track:var(--line);--ring-ink:#3880ef;--ring-full:#16a478;border-radius:23px;border:1px solid var(--line);align-items:center;display:flex;flex-wrap:wrap}
+body.folioReady[data-workspace=customer] #myRequests #customerProgress[hidden]{display:none}
+#myRequests #customerCompletionRing{background:transparent;width:88px;height:88px}
+#myRequests .progress-svg{top:0;left:0}
+#myRequests .customer-progress-counts div{border-color:var(--line);background:var(--page)}
+body.folioReady[data-workspace=customer] #myRequests #customerRequestList .request{background:var(--tile)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:0 4px 10px #102b4309;margin:0;overflow-wrap:anywhere}
+body.folioReady[data-workspace=customer] #myRequests #customerRequestList .request p:not(.tracking-meta){color:var(--text)!important}
+body.folioReady[data-workspace=customer] #top #schemeGrid .box,body.folioReady[data-workspace=customer] #top #contact .cbox{color:var(--text)!important;background:var(--tile)!important;border-color:var(--line)!important}
+body.folioReady[data-workspace=customer] #top #contact .cbox p,body.folioReady[data-workspace=customer] #top #schemeGrid .box li{color:var(--dim)!important}
+body.folioReady[data-workspace=customer] #top #contact .cbox a{color:var(--accent)!important}
+body.folioReady[data-workspace=customer] #top #serviceGrid button.box:focus-visible,body.folioReady[data-workspace=customer] #customerTabs .btn:focus-visible{outline:3px solid #6096fa;outline-offset:3px}
+@media(min-width:1090px){
+ body.folioReady[data-workspace=customer] #customerTabs:not([hidden]){margin-top:-53px;top:12px}
+ body.folioReady[data-workspace=customer] #folioHome{padding-top:65px}
+}
+@media(max-width:620px){
+ body.folioReady[data-workspace=customer] #myRequests{padding:31px 0 48px}
+ body.folioReady[data-workspace=customer] #myRequests>.wrap{padding:0 14px}
+ #myRequests #customerCompletionRing{width:68px;height:68px;font-size:18px}
+ #myRequests .customer-progress-counts{width:100%}
+ #myRequests .customer-progress-counts div{flex:1}
+ body.folioReady[data-workspace=customer] #waFloat{right:9px;bottom:10px;width:43px;height:43px;font-size:20px}
+ #serviceGrid .folioLine b:before{width:12px!important}
+ body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:after{width:9px;height:9px}
+}
+@supports not (inset:0){
+ .folioCaption>*+*,.folioActions>*+*,.folioActions b,.folioLinks>*+*{margin-left:10px}
+ .folioChips button+button,header .portal-actions>*+*{margin-left:4px}
+ .folioChips{margin:9px 7px}
+ #top #recentList li,#myRequests .customer-progress-counts div,#myRequests .rdc-steps span{margin:3px}
+ #myRequests .customer-progress-copy{padding-left:10px}
+ #myRequests .rdc-filters{margin:18px 0}
+ #myRequests .customer-progress-counts{margin-top:8px}
+ .folioReady #top .folioFolder{margin-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.rdc-dashboard.folioReady[data-workspace=customer] #top #serviceGrid button.box{transform:none!important;transition:none!important}
+ body.folioReady[data-workspace=customer] #serviceGrid .box .folioMain{transform:translateY(-10%) rotate(-3deg)!important}
+ body.folioReady[data-workspace=customer] #serviceGrid .box .leftLeaf{transform:translate(-41%,-8%) rotate(-13deg)!important}
+ body.folioReady[data-workspace=customer] #serviceGrid .box .rightLeaf{transform:translate(41%,-10%) rotate(13deg)!important}
+}
+/* Align the diagonal arrow independently of label line height and glyph support. */
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:after,body.folioReady[data-workspace=customer] #serviceGrid .box.pointed .folioLine b:after,.folioApply b:after{position:absolute;top:50%;left:50%;width:10px;height:10px;transform:translate(-4px,-6px)}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine b:before,.folioApply b:before{position:absolute;top:50%;left:50%;width:15px;height:2px;transform:translate(-50%,-50%) rotate(-45deg)}
+#folioHome .folioTrack{max-width:100%}
+body.folioReady[data-workspace=customer] #serviceGrid .folioLine h3{word-break:normal;text-wrap:balance}
+@media(max-width:620px){
+ body.folioReady[data-workspace=customer] #serviceGrid .folioLine h3{font-size:clamp(14px,3.85vw,19px)}
+ body.folioReady[data-workspace=customer] #top #serviceGrid .folioLine b:after{width:8px;height:8px;transform:translate(-3px,-5px)}
+}
+body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath h2{top:4%;left:auto;right:2%;text-align:right;width:46%;font-size:clamp(20px,3vw,33px)}
+body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath a:first-of-type{top:17.5%}
+@media(max-width:480px){
+ body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath h2{top:3%;font-size:17px}
+ body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath a,body.folioReady[data-workspace=customer] #top #rdcJourney .folioPath button{font-size:18px}
+}
