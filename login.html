@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://yuioefmxpijuavbyuuwq.supabase.co https://challenges.cloudflare.com">
+<meta name="theme-color" content="#071342">
+<title>Sign in | Rajib Digital Centre</title>
+<link rel="icon" href="auth/rdc.webp"><link rel="manifest" href="manifest.json">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="motion/manrope.woff2">
+<link rel="stylesheet" href="auth/login.css">
+<script defer src="auth/supabase-2.121.0.js"></script><script type="module" src="auth/login.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="7" r="4"/><path d="M1 20v-1a7 6 0 0 1 11-5M18 11v10m0-3h2m-2-3h3"/><circle cx="18" cy="8" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<div class="sea" aria-hidden="true"><div class="ribbons"></div><div class="light"></div></div>
+<main>
+<header><div class="brand"><img src="auth/rdc.webp" alt="" width="54" height="54">Rajib Digital Centre</div>
+<div class="welcome"><h1 id="welcome">Welcome <br>back<span>.</span></h1><p id="intro">Sign in to manage your services <br>and track your requests.</p></div></header>
+<section class="panel" aria-label="Account access">
+<nav id="tabs" aria-label="Account"><button data-mode="login" aria-pressed="true">Sign in</button><button data-mode="signup" aria-pressed="false">Create account</button></nav>
+<div id="body">
+<button id="back" hidden><svg><use href="#arrow"/></svg><span>Back to sign in</span></button>
+<h2 id="title" tabindex="-1" hidden></h2><p id="hint" hidden></p>
+<form id="access" method="post">
+<label id="nameBox" class="field" hidden><svg><use href="#user"/></svg><input id="name" autocomplete="name" maxlength="100" placeholder=" " disabled required><span>Full name</span></label>
+<label id="emailBox" class="field"><svg><use href="#mail"/></svg><input type="email" id="email" autocomplete="username webauthn" maxlength="254" placeholder=" " required><span>Email address</span></label>
+<div id="passBox" class="field"><svg><use href="#lock"/></svg><input type="password" id="pass" autocomplete="current-password" placeholder=" " required maxlength="128"><label for="pass">Password</label><button type="button" id="reveal" aria-label="Show password" aria-pressed="false"><svg><use href="#eye"/></svg></button></div>
+<div id="strength" hidden><i></i><span>Use at least 12 characters</span></div>
+<button type="button" data-mode="recover" id="forgot">Forgot password?</button>
+<div id="codes" hidden><label class="row">Code length<select id="lengthChoice" aria-label="Code length"><option value="6">6 digits</option><option value="7">7 digits</option><option value="8">8 digits</option><option value="9">9 digits</option><option value="10">10 digits</option></select></label><div id="digits" role="group" aria-label="Email verification code"></div>
+<div class="row"><span id="expiry"></span><button type="button" id="resend">Resend code</button></div></div>
+<div id="challenge"><div id="widget"></div><span id="checking" role="status">Loading security check…</span><button type="button" id="retry" hidden>Retry security check</button></div>
+<p id="notice" role="alert" hidden></p>
+<button class="primary" id="submit" disabled><span>Sign in</span><svg><use href="#arrow"/></svg></button>
+</form>
+<div id="alternatives"><div class="divider">or continue with</div>
+<div class="options"><button data-mode="otp"><svg><use href="#mail"/></svg>Email code</button><button id="passkey"><svg><use href="#key"/></svg>Passkey</button></div></div>
+<button id="leave" hidden>Sign out</button>
+</div>
+<noscript>Enable JavaScript to sign in.</noscript>
+</section></main>
+<div id="finish" hidden role="status"><div class="verified"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="m24 40 11 11 22-23"/></svg><strong>Verified</strong></div><div class="mark"><img src="auth/rdc.webp" alt="" width="90" height="90"><strong>Rajib Digital Centre</strong></div></div>
+</body></html>
