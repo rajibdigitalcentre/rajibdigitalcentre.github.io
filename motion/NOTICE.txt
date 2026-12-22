@@ -1,8 +1,0 @@
-Rajib Digital Centre • storefront
-GSAP + ScrollTrigger 3.13.0, Copyright GreenSock. Unmodified distributions with license headers.
-https://gsap.com/standard-license/
-Lenis 1.3.11 — darkroom.engineering, MIT (LICENSE).
-QRcode.js 1.0.0 — davidshimjs, MIT (qr-license.txt).
-Manrope and Bricolage Grotesque: Latin variable wght builds from Fontsource, SIL OFL 1.1 (individual license files).
-RDC branding from the supplied site. The 21 model renders, laptop and storefront were made for this implementation.
-No media extracted from the reference video is redistributed.
