@@ -1,0 +1,9 @@
+name = "rdc-api"
+main = "worker.mjs"
+compatibility_date = "2025-08-01"
+workers_dev = false
+routes = [{pattern = "rajibdigital.cyou/rdc-api/*", zone_name = "rajibdigital.cyou"}]
+[[ratelimits]]
+name = "AUTH_LIMIT"
+namespace_id = "1504"
+simple = { limit = 12, period = 60 }
