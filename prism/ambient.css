@@ -1,0 +1,28 @@
+/* Material, ambient light and motion controls shared with the sign-in screen. */
+html{--ease:cubic-bezier(.18,.8,.22,1);--navy:#030716;--muted:#bccbe5;--text:#f4f9ff;--tint:#83ddff}
+.lens{background:linear-gradient(115deg,#c2e0ff15,#94bfff0a 36%,#d5efff10),#0a183856;border:1px solid #c9e4ff42;box-shadow:inset 1px 1px 1px #ffffff2b,inset -1px -1px .7px #8acfff19,inset 0 0 18px #badaff06,0 9px 38px #0006202b;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);position:relative;isolation:isolate}
+.lens:before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;padding:1px;background:linear-gradient(137deg,#edfbff99,#91bdff24 14%,transparent 37%,#c9e6ff44 72%,transparent 87%,#affbff6b);-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude;-webkit-mask-composite:xor}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 42% 61% at 76% 48%,#1048ae70 0%,#0b2b8047 43%,transparent 80%),radial-gradient(ellipse at 18% 78%,#11399150,transparent 51%),linear-gradient(132deg,#040b1c,#040b21 42%,#061135 81%,#060922)}
+.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy),transparent 17%)}
+#waves{display:block;width:100%;height:100%;pointer-events:none}
+.showpiece{position:relative;isolation:isolate;display:grid;place-items:center;perspective:900px;min-width:0;aspect-ratio:1}
+.glow{position:absolute;inset:8%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#2149ff45,#076af646 49%,#204cff0a 89%,transparent);filter:blur(18px)}
+.crystal{isolation:isolate;width:100%;height:100%;padding:0;display:block;background:transparent;position:relative;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;border-radius:41%;border:0;-webkit-tap-highlight-color:transparent}
+.crystal:active{cursor:grabbing}
+.crystal canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.crystal canvas{opacity:0;transition:opacity .3s}
+.webgl .crystal canvas{opacity:1}
+.webgl .still{visibility:hidden}
+.still{animation:buoy 5.6s ease-in-out infinite;filter:drop-shadow(0 0 17px #2374ed2b)}
+.spark{position:absolute;pointer-events:none;background:white;border-radius:100%;width:6px;height:6px;box-shadow:0 0 15px 8px #74d9ff9a,0 0 3px 2px white;animation:twinkle 4s ease-in-out infinite}
+.spark:after,.spark:before{content:"";position:absolute;width:60px;height:2px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:linear-gradient(90deg,transparent,#a8e8ffbb,white,#a8e8ffbb,transparent);filter:blur(.35px)}
+.spark:after{transform:translate(-50%,-50%) rotate(78deg) scaleX(.52)}
+.s1{top:22%;left:26%}.s2{top:77%;left:79%;animation-delay:-1.4s}.s3{left:68%;top:16%;animation-delay:-2.7s}
+.round{border-radius:100%;height:46px;width:46px;display:grid;place-items:center;padding:0;color:var(--text);cursor:pointer}
+.round svg{height:20px;width:20px;stroke:currentColor;stroke-linecap:round;stroke-width:2;fill:none}
+.switch .play,.frozen .switch .pause{display:none}.frozen .switch .play{display:block}
+@keyframes twinkle{0%,22%,72%,100%{opacity:.04;transform:scale(.3) rotate(-15deg)}45%{opacity:.94;transform:scale(1.12) rotate(18deg)}}
+@keyframes buoy{0%,100%{transform:translateY(-1%) rotate(-1deg)}50%{transform:translateY(2%) rotate(2deg)}}
+html.frozen *,html.frozen *:before,html.frozen *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.frozen{scroll-behavior:auto!important}.frozen .spark{opacity:.22}
+@media(prefers-reduced-transparency:reduce){.lens{background:#121f39!important;backdrop-filter:none!important}}
