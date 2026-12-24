@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#030818">
+<title>Rajib Digital Centre · Hingalganj</title>
+<meta name="description" content="Find local help with online forms, documents, printing, recharges and bill payments in Sandelerbil, Hingalganj.">
+<link rel="icon" href="prism/icon.svg"><link rel="preload" href="motion/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="prism/ambient.css" integrity="sha384-VjCiP/xTcO0bCoznceiZx9qE/PZJo1jlq1ir1qDBtTwGIpNlWBWf/x1CnvoWcZjv"><link rel="stylesheet" href="front.css" integrity="sha384-juIkUAfxwLjzB9k1MUtrr/tq23bY3PhdsGwYJxXRGRiADyITccLx6RsBviROoCDT">
+<script defer src="prism/glass.js" integrity="sha384-PvUYU3zDkxHP5S9SNJvOGZvgSc8RjNFCDd5UVUkJ/aTg+FjUqQ7YNGkJgLUpIzMz"></script><script defer src="front.js" integrity="sha384-O6cJ4BX5CifqNmcXnMS5+x4+IUqCAADoTs4bzLard2hctmr6wSgjeULbLfsIcJBj"></script></head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<header id="mast"><div class="wrap mast">
+<a class="wordmark" href="#home" aria-label="Rajib Digital Centre home"><img src="prism/icon.svg" alt="" width="46" height="44">RDC</a>
+<nav id="links" class="lens" aria-label="Main menu"><span aria-hidden="true" id="slider"></span><a href="#home" aria-current="location">Home</a><a href="#services">Services</a><a href="#steps">How it works</a><a href="#contact">Contact</a></nav>
+<div class="tools">
+<button type="button" class="lens round switch" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8.5 5v14m7-14v14" stroke-width="3"/><path class="play" fill="currentColor" d="M6 4l13 8-13 8Z"/></svg></button>
+<a href="login.html" class="lens action authlink">Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button id="menu" aria-label="Menu" class="lens round" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></div></header>
+<main>
+<section class="hero" id="home" aria-labelledby="headline">
+<div class="sky" aria-hidden="true"><canvas id="waves"></canvas></div>
+<div class="wrap landing">
+<div class="lead">
+<a href="#contact" class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 13 4 9a8 8 0 1 1 16 0c0 4-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Hingalganj, West Bengal</a>
+<h1 id="headline"><span>Rajib Digital</span> <span class="ice">Centre<span class="fullstop">.</span></span></h1>
+<p>Online forms, bill payments and printing, with local help at our Sandelerbil counter.</p>
+<div class="actions"><a class="action primary" href="#services">Explore services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a class="action lens track" href="login.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>Track request</a></div>
+</div>
+<div class="showpiece" id="piece">
+<div class="glow"></div>
+<button class="crystal" id="crystal" aria-label="Spin the glass RDC symbol" title="Drag or tap to spin"><img src="prism/mark0.webp" alt="" class="still" fetchpriority="high"><canvas id="model" aria-hidden="true"></canvas><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></button>
+</div></div>
+<div class="wrap quick"><div class="dock lens" id="dock" aria-label="Popular services" role="group"></div></div>
+</section>
+<section id="services" class="wrap segment">
+<div class="bar"><div><div class="kicker">Service directory</div><h2>How can we help?</h2></div>
+<label class="search lens"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Search services" placeholder="Search services" maxlength="90" autocomplete="off"><kbd>/</kbd></label></div>
+<div id="filters" role="group" aria-label="Service category"></div>
+<div id="count" class="sr" role="status"></div><div id="grid"></div>
+<div id="empty" hidden>No services match your search. <button id="clear">Clear filters</button></div>
+<noscript><a href="login.html">Sign in to browse all services</a></noscript>
+</section>
+<section id="steps" class="process"><div class="wrap segment journey"><div class="promise"><div class="kicker">How it works</div><h2>From application<br>to <span class="ice">collection.</span></h2>
+<a href="login.html" class="action primary track">Track my request <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+<ol class="timeline"><li><span>01</span><div><h3>Choose a service</h3><p>Check the details, then sign in with the one-time code sent to your email.</p></div></li>
+<li><span>02</span><div><h3>Send your request</h3><p>Fill in the form in your dashboard. Confirm any fee and required documents with our team.</p></div></li>
+<li><span>03</span><div><h3>Check your progress</h3><p>Follow updates in My Requests. Visit our counter when your documents are ready.</p></div></li></ol>
+</div></section></main>
+<footer id="contact"><div class="wrap segment">
+<div class="kicker">Visit us</div><h2>Rajib Digital Centre</h2>
+<div class="contact-body"><p>13 No. Sandelerbil Uttar Colony, near the flood centre, Amberia, Hingalganj, North 24 Parganas, West Bengal 743435</p>
+<div class="contact-actions"><a class="lens action" href="tel:+919564185647"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c0-2 4-3 6-2l2 5-3 3a16 16 0 0 0 5 5l3-3 5 2c1 2 0 6-2 6C10 21 3 14 3 5Z"/></svg>+91 95641 85647</a><a class="lens action" href="https://wa.me/919564185647" rel="noreferrer">WhatsApp ↗</a></div></div>
+<div class="last"><a href="mailto:info@rajibdigital.cyou">info@rajibdigital.cyou</a><a href="#home">Back to top ↑</a></div>
+</div></footer>
+<dialog id="detail" aria-labelledby="name"><div class="sheet lens"><button id="close" class="round lens" aria-label="Close service details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<div id="serviceArt"></div><div class="kicker" id="category"></div><h2 id="name"></h2><p id="desc"></p><p id="tip"></p>
+<a class="action primary" href="login.html">Sign in to continue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></dialog>
+<div class="jump" aria-hidden="true"><img src="prism/icon.svg" width="82" alt=""></div>
+</body></html>
