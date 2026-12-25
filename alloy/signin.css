@@ -1,0 +1,95 @@
+.account{min-height:100svh;display:flex;flex-direction:column;background:#eceef0}
+.account .mist{position:fixed;transform:scaleX(-1)}
+.login-top{height:98px;flex:none;z-index:3}
+.gateway{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:8%;flex:1;padding:26px 0 78px}
+.artside{position:relative;min-width:0;text-align:center}
+.artside .sculpt{height:min(52svh,36vw);min-height:335px;max-height:590px;max-width:640px}
+.artside .metal{width:min(100%,57svh);min-width:0}
+
+.greeting{margin-top:20px}
+.greeting h1{font-size:clamp(43px,5vw,74px);line-height:1.04;letter-spacing:-.061em}
+.greeting p{font-size:clamp(16px,1.4vw,21px);color:#505259;margin-top:12px}
+.panel{position:relative;margin-right:auto;justify-self:start;width:min(100%,493px);border-radius:38px;padding:clamp(26px,3.2vw,48px);background-color:#ffffff4d;box-shadow:inset 0 2px 2px #fffe,inset 1px -2px 5px white,0 35px 90px -30px #20243035,0 4px 8px #3738460d,0 0 0 1px #a5a6ad16;scroll-margin:20px}
+.glyph{display:grid;place-items:center;width:57px;aspect-ratio:1;color:white;background:linear-gradient(145deg,#46474b,#0d0e11 70%);box-shadow:inset 1px 2px 3px #fff6,0 9px 19px -7px #0006;border-radius:19px;transform:rotate(-6deg);margin-bottom:26px}
+.glyph svg{width:29px;height:29px}
+#title{font-weight:620;font-size:clamp(34px,3.2vw,50px);line-height:1.09;letter-spacing:-.06em}
+#hint,#notice,#loadIssue{font-size:15px;letter-spacing:-.012em;line-height:1.52;color:#515257;overflow-wrap:anywhere}
+#hint{margin-top:12px;max-width:38ch}
+#access{margin-top:25px}
+.field{position:relative;display:flex;gap:13px;align-items:center;padding:0 18px;min-height:62px;background:#fffd;border:1px solid #c6c8cc;border-radius:18px;box-shadow:inset 0 2px 5px #23272a0a,0 1px 0 white}
+.field:focus-within{outline:2px solid #252628;outline-offset:2px}
+.field svg{width:22px;stroke-width:1.55}
+#email{width:100%;min-width:0;border:0;outline:0;padding:18px 0 2px;background:none;box-shadow:none;font-size:16px}
+.field span{pointer-events:none;position:absolute;left:54px;top:19px;color:#606268;transition:transform .26s;transform-origin:0 0}
+#email:focus+span,#email:not(:placeholder-shown)+span{transform:translateY(-12px) scale(.78)}
+#challenge{background:#fff;border:1px solid #fff;box-shadow:0 1px 4px #2324240d,inset 0 0 0 1px #dddfe1;border-radius:20px;margin:16px 0;padding:6px 12px 10px;display:flex;flex-direction:column;align-items:center}
+.checkline{width:100%;display:flex;align-items:center;gap:8px;min-height:38px;font-size:13px;font-weight:560;letter-spacing:-.012em;color:#40434a}
+#checkBadge{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;border:2px solid #caced3;flex:none}
+#checkBadge svg{display:none;width:13px;height:13px;stroke-width:3}
+[data-state=checking] #checkBadge{border-top-color:#131518;animation:turn 1s linear infinite}
+[data-state=retry] #checkBadge{display:none}
+[data-state=verified] #checkBadge,[data-state=submitted] #checkBadge{background:#121314;color:white;border-color:#121314}
+[data-state=verified] #checkBadge svg,[data-state=submitted] #checkBadge svg{display:block;stroke-dasharray:25;stroke-dashoffset:0;animation:check .32s ease-out}
+#widget{width:100%;display:grid;justify-items:center;line-height:0;min-width:0}
+#widget>div{width:100%;display:flex;justify-content:center}
+#widget iframe{border-radius:8px}
+#retry,#visitLogin,#browseHome,#back,#leave,#resend{min-height:44px;align-items:center;justify-content:center;font-size:14px;font-weight:580}
+#retry,#visitLogin,#resend,#back,#leave{display:inline-flex;text-decoration:underline;text-underline-offset:3px}
+#retry{margin-left:auto;min-width:44px}
+#submit{width:100%;margin-top:14px;min-height:58px}
+#submit:disabled{opacity:.75}
+#submit[disabled]:hover{transform:none}
+#notice,#loadIssue{margin-top:12px;font-size:14px;background:#fff;border-left:3px solid #222;padding:9px 12px;border-radius:5px 12px 12px 5px;color:#17181d}
+#browseHome{display:flex;margin:13px auto -13px;width:fit-content;text-align:center;color:#404248}
+#browseHome:hover{text-decoration:underline}
+#back{gap:7px;margin:-5px 0 13px}
+#back svg{transform:rotate(180deg);width:17px}
+#leave{display:flex;margin:12px auto 0}
+.panel[data-step=code] .glyph{display:none}
+#digits{width:100%;display:flex;gap:clamp(4px,.5vw,9px);margin-top:10px}
+#digits input{font-size:clamp(17px,2vw,26px);padding:0;min-width:0;width:100%;height:54px;border-radius:12px;border:1px solid #c5c7ca;text-align:center;font-weight:570;caret-color:#111}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#424447;gap:5px}
+#lengthChoice{min-height:44px;border:1px solid #ccc;border-radius:14px;padding:0 12px;background:#fffb}
+#finish{position:fixed;inset:0;z-index:120;background:#ededeeeb;backdrop-filter:blur(24px);display:grid;place-items:center}
+.scan{display:grid;justify-items:center;gap:22px;font-size:24px;letter-spacing:-.04em}
+.scan .target{height:102px;width:102px;stroke-width:3}
+.edges{opacity:.5}.beam{animation:scan 1.1s ease-in-out infinite alternate}.orbit{pointer-events:none}
+.target .orbit{transform-box:fill-box;transform-origin:center;stroke-dasharray:90 185;animation:turn 1.3s linear infinite}
+.tick,.target .orbit{opacity:0}
+.accepted :is(.beam,.edges,.envelope){opacity:0}
+.accepted .tick,.accepted .target .orbit{opacity:1;stroke-width:5;stroke-dasharray:300;animation:verified .65s ease-out}
+@keyframes check{from{stroke-dashoffset:25}}
+@keyframes turn{to{rotate:1turn}}
+@keyframes scan{to{transform:translateY(60px)}}
+@keyframes verified{from{stroke-dashoffset:300}}
+.frozen .beam,.frozen .target .orbit,.frozen [data-state=checking] #checkBadge{animation:none}
+@media(prefers-reduced-motion:reduce){.beam,.target .orbit,[data-state=checking] #checkBadge{animation:none!important}}
+@media(max-width:980px){
+ .gateway{grid-template-columns:.85fr 1.15fr;gap:5%}
+ .artside .sculpt{min-height:260px}
+ .panel{padding:28px}
+}
+@media(max-width:740px){
+ .login-top{height:74px}.account .wrap{width:min(92%,485px)}
+ .gateway{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:6px 0 34px;gap:7px}
+ .artside{width:100%}
+ .artside .sculpt{height:136px;min-height:0;max-width:225px;margin:0 auto}
+ .artside .metal{width:162px}
+ .artside .orbit{width:95%}
+ .greeting{display:none}
+ .gateway .panel{margin:0;border-radius:29px;padding:27px clamp(18px,5vw,28px)}
+ .glyph{position:absolute;right:23px;top:26px;width:42px;border-radius:14px}
+ .glyph svg{width:23px}
+ #title{font-size:32px;max-width:calc(100% - 46px)}
+ [data-step=code] #title{max-width:none}
+ #hint{font-size:14px;margin-top:11px}
+ #access{margin-top:18px}
+ #challenge{padding:4px 7px 8px;margin:13px 0}
+ #browseHome{margin-top:8px;font-size:13px}
+ #submit,.field{min-height:56px}
+ .field span{top:17px}
+ .account:has([data-step=code]) .artside{display:none}
+ .account:has([data-step=code]) .gateway{padding-top:20px}
+}
+@media(max-height:740px) and (max-width:740px){.artside .sculpt{height:87px;max-width:145px}.artside .metal{width:111px}.gateway{padding-top:0}.login-top{height:64px}}
+@media(max-height:780px) and (min-width:741px){.login-top{height:76px}.gateway{padding-block:12px 37px}.panel{padding:28px}.glyph{width:45px;margin-bottom:14px}}

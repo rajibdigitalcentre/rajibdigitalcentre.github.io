@@ -1,0 +1,52 @@
+body:not(.rdc-dashboard){--night:#062455;--blue:#1059d9}
+body:not(.rdc-dashboard) .panel{box-shadow:0 26px 86px #0113324d}
+body:not(.rdc-dashboard) #submit{background:linear-gradient(110deg,#146bf8,#094ac9)}
+#browseHome{display:block;text-align:center;color:#154eb0;font-weight:750;padding:12px 0;font-size:14px}
+body.rdc-dashboard #accountSafety .idleOption{display:flex;align-items:center;gap:10px;cursor:pointer;white-space:normal}
+#accountSafety #idleOption{width:20px;height:20px;flex:none;accent-color:#1554ce}
+#idleWarning{position:fixed;inset:auto 12px 20px;margin:auto;max-width:500px;z-index:2147483646;background:#082554;color:white;border-radius:18px;padding:20px;box-shadow:0 15px 40px #00154044;font:600 15px/1.6 Manrope,system-ui}
+#idleWarning[hidden]{display:none!important}
+body.rdc-dashboard :focus-visible,#browseHome:focus-visible{outline:3px solid #ee910d!important;outline-offset:3px}
+body.rdc-dashboard[data-workspace] #serviceGrid>*{border-radius:20px!important;box-shadow:0 8px 24px #133f830e}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+body[data-workspace] #serviceGrid>*:hover,body[data-workspace] .blueCard:hover{box-shadow:0 16px 40px #1958bd20;translate:0 -3px}
+body[data-workspace] :is(#serviceGrid>*,.blueCard){transition:translate .24s ease,box-shadow .24s ease}
+}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* Prismatic ID reveal */
+body:not(.rdc-dashboard) .sea,body:not(.rdc-dashboard) header{background:radial-gradient(ellipse at 51% 36%,#256cf6,transparent 70%),linear-gradient(125deg,#071e4a,#103ebd)}
+body:not(.rdc-dashboard) header{perspective:950px}
+body:not(.rdc-dashboard) .ribbons{opacity:.23;background:transparent}
+body:not(.rdc-dashboard) .panel{animation:rdcHinge .78s .4s cubic-bezier(.15,.8,.2,1) backwards}
+@keyframes rdcHinge{from{opacity:0;transform:perspective(940px) rotateY(-25deg) translateY(38px)}}
+@keyframes rdcReveal{from{opacity:0;transform:rotateY(-102deg) rotateX(24deg) translateY(-24px)}}
+.id-art{position:relative;perspective:850px;display:grid;place-items:center;padding:36px 0}
+.laminate{width:min(70%,325px);aspect-ratio:1.72;position:relative;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(15deg) rotateZ(-10deg);animation:rdcReveal 1.05s .55s cubic-bezier(.16,.78,.2,1) backwards;transition:transform .6s}
+.laminate:before,.laminate:after,.badge-face{content:"";position:absolute;inset:0;border:1px solid #ffffffcf;border-radius:24px;background:linear-gradient(140deg,#f2fcffb0,#409cff67);box-shadow:0 18px 36px #00174342}
+.laminate:before{transform:translate3d(31px,-24px,-56px) rotate(15deg);opacity:.55}
+.laminate:after{transform:translate3d(16px,-15px,-24px) rotate(8deg)}
+.badge-face{transform-style:preserve-3d;transform:translateZ(3px);display:flex;align-items:center;gap:8%;padding:10%;background:linear-gradient(130deg,#e3f9ff,#85c4ff)}
+.person{width:32%;aspect-ratio:1;display:grid;place-items:center;background:white;border-radius:24%}
+.person svg{width:80%;height:80%;stroke:none;fill:#1654cc}
+.identity-lines{width:58%;transform:translateZ(12px);font:800 29px Manrope;letter-spacing:.07em;color:#0a3e97}
+.identity-lines i{display:block;height:8px;background:#558fe0;border-radius:20px;margin-top:10px}.identity-lines i:last-child{width:62%}
+.padlock{width:29%;aspect-ratio:1;position:absolute;bottom:-15%;right:-5%;display:grid;place-items:center;border-radius:30%;background:linear-gradient(150deg,#10c3ff,#1240d1);box-shadow:inset 0 2px #d5ffff,0 13px 27px #07297754;transform:translateZ(48px) rotate(16deg)}
+.padlock svg{width:63%;height:63%;stroke:white;stroke-width:2.7}
+@media(min-width:861px){body:not(.rdc-dashboard) header{background:transparent}body:not(.rdc-dashboard) .welcome h1{font-size:clamp(45px,5.1vw,76px);font-weight:740}}
+@media(max-width:860px){body:not(.rdc-dashboard) .panel{box-shadow:none}.id-art{position:absolute;top:16%;right:8%;width:31%;padding:0;pointer-events:none}.laminate{width:100%}.identity-lines{font-size:14px}.identity-lines i{height:4px;margin-top:4px}.laminate:before,.laminate:after,.badge-face{border-radius:12px}.padlock{transform:translateZ(10px) rotate(16deg)}}
+@media(max-width:580px){.id-art{top:31%;right:9%;width:25%}.identity-lines{font-size:10px}.identity-lines i{height:2px}.laminate:before{transform:translate3d(9px,-9px,-15px) rotate(14deg)}.laminate:after{transform:translate3d(5px,-5px,-8px) rotate(8deg)}.badge-face{gap:3%}}
+@media(max-width:860px) and (max-height:745px){.id-art{width:85px;top:30%}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.id-art:hover .laminate{transform:rotateX(-4deg) rotateY(-15deg) rotateZ(3deg)}}
+body.rdc-dashboard:not(.night)[data-workspace] :is(#serviceGrid>.box,#adminSummary>div,#adminPortal .blueCard,.gov-link){border:1px solid #d9e7fb!important;border-radius:22px!important;box-shadow:0 9px 32px #103e8610!important}
+body.rdc-dashboard:not(.night)[data-workspace] :is(#adminNavigation,#customerTabs){backdrop-filter:blur(15px)}
+@media(prefers-reduced-motion:no-preference){body.rdc-dashboard #profileDialog[open],body.rdc-dashboard #adminPanels>section:not([hidden]){animation:rdcHinge .43s cubic-bezier(.15,.77,.21,1) backwards}}
+body.rdc-dashboard.folioReady[data-workspace=customer]{--pop:#b6e5ff}
+body.rdc-dashboard #rdcAnimHint button{color:#0d448c;background:#e8f3ff;border-color:#afcbec}
+body.rdc-dashboard #folioHome .deckActions button{background:#e2f6ff!important;color:#0c2e6e!important;box-shadow:0 6px 18px #062b7350}
+body.rdc-dashboard:not(.night) #adminPortal #adminSummary>div{background:linear-gradient(135deg,#fff,#eef6ff)!important}
+body.rdc-dashboard:not(.night) #adminPortal #adminSummary>div svg{color:#1452c9}
+body.rdc-dashboard:not(.night) #adminPortal #adminSummary>div:nth-child(2) svg{color:#00775e}
+body.rdc-dashboard:not(.night) #adminPortal #adminSummary>div:nth-child(3) svg{color:#a75508}
+body.rdc-dashboard:not(.night) #adminPortal #adminSummary>div:nth-child(4) svg{color:#5e42bf}
+html[data-rdc-motion=off] body.rdc-dashboard :is(#adminPanels>section,#profileDialog[open]){animation:none!important}
+@media(min-width:861px){body:not(.rdc-dashboard) .ribbons{mask-image:radial-gradient(ellipse,#000 25%,transparent 70%)}}
