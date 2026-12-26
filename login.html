@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'self' 'sha256-SFeNmbPgQI2APJbOZAa3u9Dqs/zBkdhomut5IuRdHd4=' 'sha256-T4ffoQ6/wMQ3R8Xl5VF9pts/zn7U9sV892/D52MRh7E=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://yuioefmxpijuavbyuuwq.supabase.co https://challenges.cloudflare.com">
+<script>if(window.top!==window.self){document.documentElement.hidden=true;window.stop()}</script>
+<meta name="theme-color" content="#eaebed">
+<title>Sign in | Rajib Digital Centre</title>
+<link rel="icon" href="alloy/mark.svg"><link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="alloy/style.css" integrity="sha384-JMP1eZdOtCQpUbzCw66h2gdYe6haHuHjj3b4i2by8L39lIoWZsX2n7Bt9rrFdJgx"><script defer src="alloy/move.js" integrity="sha384-+DQi+mG/gyJXR6N2rQBpdtttCK/F+sowbbFfAIYRvsXlMYQv53zcb4D9i3hf1X1J"></script><script defer src="alloy/scene.js" integrity="sha384-q8NRDEWOoYlBD70bQZ5gmL3HxLlm7aHyWJE5A4yXTLio4WlCjoHJ2hV1EJ5lz8FG"></script>
+<link rel="stylesheet" href="alloy/signin.css" integrity="sha384-Cg5x8fFXO+8nJDrcVsgFHsyV7zcg9x51fD18aepTJFa83jcT41nsAlAoO/uOJz8C">
+<script defer src="auth/supabase-2.121.0.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p"></script><script type="module" src="auth/login.js?v=alloy3" integrity="sha384-9mB+gCk+dvNe+hCiXmabH965GxZzpsIHAiuoFntEKCsM3/PRF+ABQNFJ8GaShJqV"></script></head>
+<body class="account"><svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<div class="mist" aria-hidden="true"><div class="fold"></div><div class="fold second"></div><div class="fold third"></div></div>
+<header class="login-top wrap"><a class="wordmark" href="welcome.html" aria-label="Rajib Digital Centre home"><img src="alloy/mark.svg" width="44" height="39" alt="">RDC</a><div class="tools"><button type="button" class="lens round switch" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M4 10v4m4-9v14m4-12v10m4-14v18m4-12v6"/><path class="quiet" d="M4 12h16M6 5l12 14"/></svg></button><a class="action lens return" href="welcome.html"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg> Home</a></div></header>
+<main class="gateway wrap">
+<div class="artside"><div class="sculpt" id="piece">
+ <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+ <button class="metal" type="button" id="crystal" aria-label="Change the sculpture. Drag to rotate, or use the arrow keys to switch shapes." title="Tap to change shape or drag to rotate">
+ <img src="alloy/form0.webp" alt="" id="poster" width="1000" height="1000" fetchpriority="high">
+ <canvas id="model" aria-hidden="true"></canvas></button>
+ <div class="footlight"></div>
+ <span class="sr" id="sculptName" role="status">Knot, 1 of 3</span>
+</div><div class="greeting"><h1>Welcome back<span class="ice">.</span></h1><p>Manage services and track your requests.</p></div></div>
+<section class="panel lens" aria-label="Account access">
+<div class="glyph" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V6l8-3 8 3v6q0 5-8 9-8-4-8-9ZM9 12l2 2 4-5"/></svg></div><div id="body">
+<button id="back" hidden><svg><use href="#arrow"/></svg><span>Change email</span></button>
+
+<h2 id="title" tabindex="-1">Email sign-in</h2><p id="hint">We’ll email you a one-time code. New here? Your first sign-in creates an account.</p>
+<form id="access" method="post">
+<label id="emailBox" class="field"><svg><use href="#mail"/></svg><input type="email" id="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" placeholder=" " required><span>Email address</span></label>
+<div id="codes" hidden><label class="row">Code length<select id="lengthChoice" aria-label="Code length"><option value="6">6 digits</option><option value="7">7 digits</option><option value="8">8 digits</option><option value="9">9 digits</option><option value="10">10 digits</option></select></label><div id="digits" role="group" aria-label="Email verification code"></div>
+<div class="row"><span id="expiry"></span><button type="button" id="resend">Resend code</button></div></div>
+
+<div id="challenge" data-state="checking">
+ <div class="checkline"><span id="checkBadge" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.7 4.7L19 7"/></svg></span><span id="checking" role="status">Loading security check…</span><button type="button" id="retry" hidden>Retry</button></div>
+ <div id="widget"></div><a href="https://rajibdigital.cyou/login.html" id="visitLogin" hidden>Go to secure sign-in</a>
+</div><p id="notice" role="alert" hidden></p>
+<button class="primary action" id="submit" disabled><span>Send OTP</span><svg><use href="#arrow"/></svg></button>
+</form><a id="browseHome" href="welcome.html">Browse services without signing in</a>
+<button id="leave" hidden>Sign out</button>
+</div>
+<p id="loadIssue" hidden role="alert">Sign-in didn’t load. Check your connection and <a href="login.html">reload</a>.</p><noscript>Enable JavaScript to sign in.</noscript>
+</section></main>
+
+<div id="splash" hidden></div>
+<div id="finish" hidden role="status">
+ <div class="scan">
+ <svg class="target" viewBox="0 0 120 120" aria-hidden="true">
+ <path class="edges" d="M9 38V23Q9 9 23 9H38 M82 9H97Q111 9 111 23V38 M111 82V97Q111 111 97 111H82 M38 111H23Q9 111 9 97V82"/>
+ <g class="envelope"><rect x="25" y="36" width="70" height="48" rx="9"/><path d="M27 41L55 62Q60 66 65 62L93 41 M27 81L49 58 M93 81L71 58"/></g>
+ <path class="beam" d="M18 30H102"/>
+ <circle class="orbit" cx="60" cy="60" r="43"/>
+ <path class="tick" d="M40 60L54 74L81 45"/>
+ </svg><strong id="scanText">Verifying email…</strong>
+ </div>
+ 
+</div><script>setTimeout(()=>{if(!document.body?.hasAttribute('data-ready'))document.getElementById('loadIssue').hidden=false},12000);</script></body></html>
