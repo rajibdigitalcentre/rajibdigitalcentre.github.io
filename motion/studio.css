@@ -1,0 +1,117 @@
+/* Portal controls and motion additions. */
+@property --fill {syntax:"<percentage>";inherits:false;initial-value:0%}
+body.hasKnob[data-workspace] header :is(#profileBtn,#accountRole,#logoutBtn){display:none!important}
+#accountKnob{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--tile);border:1px solid var(--line);border-radius:40px;padding:3px 13px 3px 3px;cursor:pointer;color:var(--text);transition:transform .36s ease,box-shadow .36s;margin:0}
+#accountKnob[hidden],#turnPhoto[hidden],#profileHistory[hidden]{display:none!important}
+#accountKnob:hover{transform:translateY(-2px);box-shadow:0 7px 20px #135dff25}
+#accountKnob:active{transform:scale(.95)}
+#accountKnob i{width:15px;display:grid;gap:5px}
+#accountKnob i:before,#accountKnob i:after{display:block;content:"";height:2px;background:currentColor;border-radius:4px;transition:transform .3s}
+#accountKnob[aria-expanded=true] i:before{transform:translateY(3.5px) rotate(45deg)}
+#accountKnob[aria-expanded=true] i:after{transform:translateY(-3.5px) rotate(-45deg)}
+.tinyRing{position:relative;display:grid;padding:3px;width:36px;height:36px;aspect-ratio:1;border-radius:100%;background:conic-gradient(#1975ff var(--fill),#d5e5fb 0);transition:--fill .82s;flex:none}
+.tinyRing:after{position:absolute;content:"";width:8px;height:8px;bottom:-1px;right:-1px;border-radius:50%;background:#00ad76;border:2px solid var(--tile)}
+.tinyRing span{background:#102748;border-radius:50%;display:grid;place-items:center;color:white;font-size:14px;font-weight:700;overflow:hidden;border:2px solid white;min-width:0;min-height:0}
+.tinyRing span img{display:block;width:100%;height:100%;object-fit:cover}
+#accountSheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,92vw);max-width:none;max-height:none;height:100%;background:var(--paper);color:var(--text);border:none;padding:clamp(18px,4vw,34px);box-shadow:-18px 0 70px #021d4d38;overflow:auto;overscroll-behavior:contain}
+#accountSheet::backdrop{background:#01153375;backdrop-filter:blur(5px)}
+#accountSheet[open]{display:flex;flex-direction:column;gap:26px;animation:slideSheet .45s cubic-bezier(.14,.75,.2,1) backwards}
+@keyframes slideSheet{from{transform:translate3d(102%,0,0)}}
+#accountSheet :is(.sheetHead,.sheetIdentity){display:flex;align-items:center;gap:17px}
+#accountSheet .sheetHead{justify-content:space-between}
+#accountSheet small{font-size:14px;font-weight:700}
+#accountSheet button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-align:left}
+#accountSheet .sheetHead button{font-size:24px;border-radius:50%;height:42px;width:42px;text-align:center;background:var(--tile);border:1px solid var(--line)}
+.sheetIdentity{padding:18px;background:linear-gradient(125deg,#051a48,#074bcd);border-radius:22px;color:white}
+.sheetIdentity .tinyRing{width:66px;height:66px;padding:5px}
+.sheetIdentity .tinyRing span{font-size:26px}
+#accountSheet h2{font-size:22px;line-height:1.12;letter-spacing:-.045em;margin:0 0 6px;color:white;overflow-wrap:anywhere}
+#accountSheet p{color:#d9efff;margin:0;font-size:14px}
+#accountSheet nav{display:grid;gap:0}
+#accountSheet nav button,#accountSheet #sheetOut{position:relative;font-size:clamp(18px,3.1vh,25px);font-weight:700;letter-spacing:-.04em;padding:15px 0;line-height:1.2;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
+#accountSheet nav button:after{content:'↗';float:right;font-size:17px}
+#accountSheet nav button:hover{padding-left:10px;color:var(--accent)}
+#accountSheet #sheetOut{margin-top:auto;color:var(--accent)}
+#profileDialog .prefs{margin:14px 0;border:1px solid var(--line);border-radius:15px;padding:14px;color:var(--text);background:var(--tile);font-size:14px}
+#profileDialog .prefs summary{cursor:pointer;font-weight:750;line-height:1.6}
+#profileDialog .prefs p,#profileDialog .prefs code{display:block;overflow-wrap:anywhere;font-size:13px;margin:10px 0}
+#profileDialog .prefs textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--line);background:var(--paper);color:inherit;min-height:80px;border-radius:12px;font-size:16px}
+#profileDialog .prefs[open]>*:not(summary){animation:riseUp .33s ease both}
+#profileDialog :is(.photo-tools,.profile-save-row){flex-wrap:wrap}
+#profileDialog #profileIdentity,#rdcAccount strong{overflow-wrap:anywhere}
+#adminPortal #adminRequests .rdc-filters{display:flex;flex-wrap:wrap}
+#adminPortal #adminRequests .rdc-filters label{flex:1 1 214px;min-width:0}
+#adminPortal #adminRequests .rdc-filters :is(input,select){width:100%;min-width:0;max-width:100%}
+#adminNavigation:not([hidden]),#adminAnalytics:not([hidden]) :is(.metric,.report-card),#adminSummary>div{animation:riseUp .58s cubic-bezier(.18,.76,.2,1) backwards}
+@keyframes riseUp{from{opacity:.2;transform:translateY(18px) scale(.97)}}
+#rdcCurtain strong{position:absolute;top:calc(50% + min(25vw,142px,30vh));letter-spacing:-.06em;font-weight:800;color:#07235e;font-size:clamp(22px,4vw,40px);animation:typeClip 1.06s both}
+@keyframes typeClip{0%,10%{clip-path:inset(0 100% 0 0);translate:0 20px}52%,66%{clip-path:inset(0);translate:0 0}100%{clip-path:inset(0 0 100% 0);translate:0 -20px}}
+.sweep{position:fixed;inset:0;z-index:99999;background:linear-gradient(110deg,#031943,#0154e5 65%,#76baff);pointer-events:none;animation:sweep .45s cubic-bezier(.71,.03,.29,1) both}
+@keyframes sweep{0%{clip-path:polygon(0 0,0 0,-15% 100%,0 100%)}45%{clip-path:polygon(0 0,115% 0,100% 100%,-15% 100%)}100%{clip-path:polygon(115% 0,115% 0,100% 100%,100% 100%)}}
+.rdcJump{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.rdcJump button{line-height:1.15;font-size:clamp(12px,1.1vw,15px)}
+.rdcJump button div{width:65px;height:65px}
+:is(.rdcCalls a,.rdcJump button,.deckOpen,.album button){translate:var(--pullX,0px) var(--pullY,0px);transition:translate .27s ease-out,transform .35s,box-shadow .35s}
+:is(.rdcCalls a,.rdcJump button,.deckOpen).pointed{box-shadow:calc(-.53 * var(--pullX,0px)) 10px 32px #0064eb3b}
+.sleep *,.sleep :before,.sleep :after{animation-play-state:paused!important}
+.closingMark{text-align:center;font-weight:800;font-size:clamp(22px,3vw,42px);letter-spacing:-.055em;padding:14px 0 46px;line-height:1.3}
+.closingMark img{width:1.5em;border-radius:25%;vertical-align:middle;margin-right:10px}
+.closingMark small{display:block;font-weight:550;letter-spacing:0;font-size:clamp(12px,1.25vw,16px);color:var(--dim);margin-top:8px}
+.album{height:235vh;height:235svh;max-width:1160px;width:calc(100% - 40px);margin:30px auto}
+.albumStage{position:sticky;top:max(78px,12vh);height:min(74vh,710px);height:min(74svh,710px);border-radius:30px;overflow:hidden;isolation:isolate;background:#072356;color:white}
+.albumBar{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(15px,3vw,42px);z-index:2}
+#top .albumBar h2{font-size:clamp(24px,3vw,40px);font-weight:800;color:white!important;letter-spacing:-.06em;margin:0;line-height:1}
+.albumBar button{border-radius:100%;cursor:pointer;width:44px;height:44px;border:1px solid #ffffff52;background:#ffffff22;font-size:23px;color:white;margin-left:6px}
+.albumBar button:disabled{opacity:.4}
+.reel{width:100%;height:100%;display:flex;touch-action:pan-y pinch-zoom}
+.reel .exhibit{position:relative;display:grid;place-items:center;flex:none;overflow:hidden;width:100%;height:100%;background:radial-gradient(ellipse at center,#ffffff4a,transparent 60%),var(--deep);color:white;border:none;cursor:pointer}
+.reel .exhibit strong{position:absolute;left:50%;top:45%;line-height:.88;font-size:min(26vw,39vh,310px);font-weight:900;letter-spacing:-.085em;transform:translate(calc(-52% + var(--delta,0) * 14%),-50%) scaleX(.84);text-shadow:0 7px 18px #030b3a15}
+.reel .exhibit span{position:absolute;width:min(65%,53vh,508px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-43%) rotate(calc(12deg + var(--delta,0) * -60deg)) scale(calc(1 - var(--distance,0) * .55));filter:drop-shadow(0 22px 16px #0004)}
+.reel .exhibit b{position:absolute;bottom:9%;padding:11px 19px;background:white;border-radius:35px;color:var(--deep);font-size:clamp(13px,1.42vw,18px);letter-spacing:-.025em}
+.reel .exhibit:hover i{scale:1.07}
+.reel .exhibit i{transition:scale .45s ease-out}
+.filmLine{position:absolute;height:4px;bottom:4%;left:30%;width:40%;border-radius:4px;background:#ffffff4d;overflow:hidden}
+.filmLine i{display:block;height:100%;width:25%;background:white;border-radius:3px}
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+body:has(#accountSheet[open]){overflow:hidden}
+.lowPower :is(.exhibit span,.rdcModel){filter:none!important}
+@media(max-width:1040px){
+ .rdcJump{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #rdcCatalog .rdcGroupList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rdcCatalog .rdcGroupList :is(button:nth-child(3):last-child,button:only-child){grid-column:1/-1}
+}
+@media(max-width:700px){
+ .rdcJump{gap:7px}.rdcJump button{padding:6px 2px 11px;font-size:11px}.rdcJump button div{width:48px;height:48px}
+ .album{width:calc(100% - 24px)}.albumStage{height:min(67svh,550px)}
+ .reel .exhibit strong{top:35%;font-size:27vw}
+ .reel .exhibit span{width:min(84%,37vh);top:54%}
+ #accountKnob{gap:6px;padding-right:9px}
+ body.hasKnob[data-workspace] header .portal-actions{flex-wrap:nowrap!important;gap:4px!important}
+}
+@media(prefers-reduced-motion:reduce),(max-height:469px){
+ .album{height:auto}.albumStage{position:relative;top:auto;height:auto}.albumBar{position:relative}
+ .albumBar>div,.filmLine{display:none}
+ .reel{transform:none!important;overflow:auto;scroll-snap-type:x mandatory;touch-action:auto;height:410px}
+ .reel .exhibit{scroll-snap-align:start;--delta:0!important;--distance:0!important}
+ .reel .exhibit strong{font-size:min(25vw,180px)}
+ .reel .exhibit span{width:min(80%,255px)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important}}
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
+#accountKnob .tinyRing>span{color:#fff!important;line-height:1!important}
+.closingMark{width:90%;max-width:1120px;margin:auto}
+html.rdcStoreReady #top{overflow-x:clip}
+.rdcGroup .folioDesc{overflow-wrap:anywhere}
+#profileDialog .prefs code{word-break:break-all}
+@media(min-width:916px){#top #rdcTitle h2{font-size:clamp(54px,7.05vw,90px)}}
+@media(max-width:760px){.rdcJump button{overflow-wrap:anywhere}}
+@media(max-width:390px){#accountKnob{gap:5px;padding-right:8px}#accountKnob i{width:13px}}
+html.rdcStoreReady,html.rdcStoreReady body.folioReady{overflow-x:clip!important}
+#profileDialog .prefs summary:focus-visible,#accountKnob:focus-visible,.exhibit:focus-visible{outline:3px solid #529bff;outline-offset:-3px}
+#accountSheet[open] nav button{animation:riseUp .35s ease backwards}
+#accountSheet[open] nav button:nth-child(2){animation-delay:60ms}
+#accountSheet[open] nav button:nth-child(3){animation-delay:100ms}
+#accountSheet[open] nav button:nth-child(n+4){animation-delay:140ms}
+@media(prefers-reduced-motion:reduce){#accountSheet[open],#accountSheet[open] nav button,#profileDialog .prefs[open]>*{animation:none!important}}
